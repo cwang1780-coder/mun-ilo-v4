@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MUN Command</title>
+<style>
+:root{
+  --bg:#0d1117;--sur:#161b22;--sur2:#1c2333;--sur3:#243046;
+  --bor:#30363d;--bor2:#3d4f6b;
+  --acc:#58a6ff;--acc-d:rgba(88,166,255,.12);
+  --grn:#3fb950;--grn-d:rgba(63,185,80,.12);
+  --red:#f85149;--red-d:rgba(248,81,73,.12);
+  --yel:#e3b341;--yel-d:rgba(227,179,65,.13);
+  --pur:#bc8cff;--pur-d:rgba(188,140,255,.13);
+  --ilo:#0a1f6e;--ilo2:#1036b0;
+  --sc:#061c3d;--sc2:#0a3270;--sc3:#1451a8;
+  --txt:#e6edf3;--dim:#7d8590;--fnt:#1c2333;
+  --gold:#e3b341;--sil:#8b949e;--bro:#cd7f32;
+  --r:8px;--rs:6px;--rl:14px;
+  --glow:rgba(88,166,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;min-height:100vh;background-image:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(88,166,255,.06),transparent),radial-gradient(ellipse 50% 50% at 85% 110%,rgba(88,166,255,.04),transparent);}
+::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-thumb{background:var(--bor2);border-radius:3px;}
+
+/* ── NAV ── */
+nav{background:rgba(7,8,13,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bor);padding:0 20px;display:flex;align-items:center;gap:6px;height:56px;position:sticky;top:0;z-index:200;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-right:14px;letter-spacing:-.2px;}
+.brand-logo{background:linear-gradient(135deg,#1a2b8a,#0d1f6e);color:var(--acc);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;flex-shrink:0;border:1px solid rgba(88,166,255,.3);box-shadow:0 0 12px rgba(88,166,255,.12);}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.6px;}
+.badge-ilo{background:rgba(16,54,176,.4);color:#7fa8ff;border:1px solid rgba(16,54,176,.6);}
+.badge-sc{background:rgba(10,50,112,.4);color:#7fb8ff;border:1px solid rgba(20,81,168,.6);}
+.nav-steps{display:flex;align-items:center;gap:2px;margin:0 auto;}
+.ns{display:flex;align-items:center;gap:6px;padding:5px 12px;font-size:12px;font-weight:500;color:var(--dim);cursor:pointer;border-radius:var(--rs);transition:all .15s;}
+.ns:hover{color:var(--txt);}
+.ns.active{color:var(--acc);background:var(--acc-d);}
+.ns.done{color:var(--grn);}
+.ns.done .sn{background:var(--grn);color:#0d1117;}
+.ns.active .sn{background:var(--acc);color:#0d1117;}
+.sn{width:20px;height:20px;border-radius:50%;background:var(--sur2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.sa{color:var(--bor2);font-size:11px;padding:0 1px;}
+.nav-r{margin-left:12px;display:flex;gap:7px;align-items:center;}
+.cpill{background:var(--acc);color:#0d1117;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:800;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--rs);border:1px solid var(--bor2);background:var(--sur2);color:var(--txt);font-size:13px;font-weight:500;cursor:pointer;transition:all .14s;white-space:nowrap;}
+.btn:hover{border-color:var(--bor2);background:var(--sur3);color:var(--txt);}
+.btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none;}
+.btn-pri{background:linear-gradient(135deg,#1c6ef4,#58a6ff);border-color:#1c6ef4;color:#0d1117;font-weight:700;}
+.btn-pri:hover{filter:brightness(1.1);}
+.btn-grn{background:var(--grn);border-color:var(--grn);color:#07080d;font-weight:700;}
+.btn-grn:hover{filter:brightness(1.1);}
+.btn-red{background:var(--red-d);border-color:var(--red);color:var(--red);}
+.btn-red:hover{background:rgba(248,81,73,.22);}
+.btn-yel{background:var(--acc-d);border-color:var(--gold);color:var(--gold);}
+.btn-yel:hover{background:rgba(232,181,69,.22);}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--dim);}
+.btn-ghost:hover{background:var(--sur2);color:var(--txt);}
+.btn-ilo{background:linear-gradient(135deg,#0a1f6e,#1036b0);border-color:rgba(16,54,176,.6);color:#adc6ff;font-weight:600;}
+.btn-ilo:hover{filter:brightness(1.15);}
+.btn-sc{background:linear-gradient(135deg,#061c3d,#0a3270);border-color:rgba(10,50,112,.6);color:#8ec4ff;font-weight:600;}
+.btn-sc:hover{filter:brightness(1.15);}
+.btn-sm{padding:4px 9px;font-size:12px;}
+.btn-lg{padding:10px 20px;font-size:14px;}
+
+/* ── FORM ── */
+input,textarea,select{background:var(--sur2);border:1px solid var(--bor2);border-radius:var(--rs);padding:6px 10px;color:var(--txt);font-size:13px;font-family:inherit;outline:none;transition:border-color .14s,box-shadow .14s;}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(88,166,255,.1);}
+input::placeholder,textarea::placeholder{color:var(--dim);}
+select option{background:var(--sur2);}
+label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px;}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:600;}
+.t-state{background:var(--acc-d);color:var(--gold);}
+.t-custom{background:var(--pur-d);color:var(--pur);}
+.t-ilo{background:rgba(10,31,110,.35);color:#7fa8ff;}
+.t-sc{background:rgba(6,28,61,.4);color:#7fb8ff;}
+.t-p5{background:rgba(232,181,69,.15);color:var(--gold);}
+.p5-badge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(232,181,69,.15);color:var(--gold);border:1px solid rgba(232,181,69,.35);}
+
+/* ── LAYOUT ── */
+.card{background:var(--sur);border:1px solid var(--bor);border-radius:var(--rl);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.03);}
+.card-sm{background:var(--sur);border:1px solid var(--bor);border-radius:var(--r);padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.03);}
+.page{display:none;padding:18px;gap:16px;flex-direction:column;}
+.page.active{display:flex;}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.sec-t{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;}
+.sec-sub{font-size:12px;color:var(--dim);margin-top:2px;}
+hr{border:none;border-top:1px solid var(--bor);margin:12px 0;}
+.es{text-align:center;padding:28px 14px;color:var(--dim);font-size:13px;}
+.es .ei{font-size:32px;margin-bottom:8px;}
+.es strong{display:block;color:var(--txt);font-size:14px;margin-bottom:3px;}
+
+/* ── SETUP ── */
+.hero{border:1px solid rgba(88,166,255,.12);border-radius:var(--rl);padding:24px 28px;display:flex;align-items:flex-start;gap:20px;box-shadow:0 0 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);}
+.hero-icon{font-size:44px;margin-top:2px;filter:drop-shadow(0 0 14px rgba(88,166,255,.35));}
+.hero-text h1{font-size:20px;font-weight:700;color:#fff;margin-bottom:5px;letter-spacing:-.3px;}
+.hero-text p{color:rgba(255,255,255,.6);font-size:13px;line-height:1.6;max-width:520px;}
+.hero-btns{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;}
+.setup-grid{display:grid;grid-template-columns:1fr 290px;gap:16px;}
+.srw{position:relative;margin-bottom:10px;}
+.srw .si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none;font-size:13px;}
+.srw input{padding-left:30px;width:100%;}
+.fil-row{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;align-items:center;}
+.fc{padding:3px 9px;border-radius:20px;border:1px solid var(--bor2);background:var(--sur2);color:var(--dim);font-size:11px;cursor:pointer;transition:all .12s;user-select:none;}
+.fc:hover{border-color:var(--acc);color:var(--acc);}
+.fc.on{background:var(--acc-d);border-color:var(--acc);color:var(--acc);}
+.cg{display:flex;flex-wrap:wrap;gap:5px;max-height:270px;overflow-y:auto;padding:2px;}
+.cc{padding:4px 10px;border-radius:20px;border:1px solid var(--bor2);background:var(--sur2);color:var(--dim);font-size:12px;cursor:pointer;transition:all .1s;user-select:none;white-space:nowrap;}
+.cc:hover{border-color:var(--acc);color:var(--txt);}
+.cc.sel{background:var(--acc-d);border-color:var(--acc);color:var(--acc);font-weight:500;}
+.cc.ilo-m{border-color:rgba(16,54,176,.4);}
+.cc.ilo-m.sel{background:rgba(10,31,110,.3);border-color:#7fa8ff;color:#7fa8ff;}
+.cc.sc-m{border-color:rgba(10,50,112,.4);}
+.cc.sc-m.sel{background:rgba(6,28,61,.3);border-color:#7fb8ff;color:#7fb8ff;}
+.cc.p5-m{border-color:rgba(232,181,69,.4);}
+.cc.p5-m.sel{background:rgba(232,181,69,.12);border-color:var(--gold);color:var(--gold);}
+.stat-box{background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:14px;text-align:center;}
+.snum{font-size:36px;font-weight:800;color:var(--acc);line-height:1;}
+.slbl{font-size:12px;color:var(--dim);margin-top:3px;}
+.sel-scr{max-height:280px;overflow-y:auto;}
+.si-row{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:var(--rs);transition:background .1s;}
+.si-row:hover{background:var(--sur2);}
+.si-row .sname{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.si-row .srm{background:none;border:none;color:var(--dim);cursor:pointer;font-size:15px;padding:0 2px;transition:color .12s;}
+.si-row .srm:hover{color:var(--red);}
+.p5-row{border-left:3px solid var(--gold)!important;padding-left:8px!important;}
+
+/* ── ROLL CALL ── */
+.rc-layout{display:grid;grid-template-columns:1fr 240px;gap:16px;}
+.rc-item{display:flex;align-items:center;gap:10px;padding:7px 11px;border-radius:var(--rs);border:1px solid var(--bor);background:var(--sur2);margin-bottom:5px;transition:border-color .12s;}
+.rc-item.present{border-color:var(--grn);}
+.rc-item.present_voting{border-color:var(--yel);}
+.rc-item.absent{border-color:var(--red);opacity:.55;}
+.rc-name{flex:1;font-size:13px;font-weight:500;}
+.rc-btns{display:flex;gap:4px;}
+.rc-btn{padding:3px 8px;border-radius:20px;border:1px solid var(--bor2);background:var(--sur);color:var(--dim);font-size:11px;font-weight:600;cursor:pointer;transition:all .12s;}
+.rc-btn.p-on{background:var(--grn-d);border-color:var(--grn);color:var(--grn);}
+.rc-btn.pv-on{background:var(--yel-d);border-color:var(--yel);color:var(--yel);}
+.rc-btn.a-on{background:var(--red-d);border-color:var(--red);color:var(--red);}
+.quorum-box{background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:14px;margin-bottom:10px;}
+.qrow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;border-bottom:1px solid var(--bor);}
+.qrow:last-child{border-bottom:none;}
+.qval{font-weight:700;color:var(--acc);}
+.cau-mod-grid{display:grid;grid-template-columns:1fr 270px;gap:16px;width:100%;}
+
+/* ── SESSION ── */
+.sess-hd{background:var(--sur);border:1px solid var(--bor);border-radius:var(--rl);padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 1px 3px rgba(0,0,0,.4);}
+.sess-stat{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--bor);background:var(--sur2);color:var(--dim);display:flex;align-items:center;gap:5px;}
+.sess-stat.live{border-color:var(--grn);color:var(--grn);background:var(--grn-d);}
+.sess-stat.warn{border-color:var(--gold);color:var(--gold);background:var(--acc-d);}
+.sess-tabs{display:flex;gap:3px;background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:3px;}
+.stab{padding:7px 16px;border-radius:5px;background:transparent;border:none;color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;transition:all .14s;}
+.stab:hover{color:var(--txt);}
+.stab.active{background:linear-gradient(135deg,rgba(88,166,255,.15),rgba(88,166,255,.06));color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.3);border:1px solid rgba(88,166,255,.2);}
+.sess-content{display:none;}
+.sess-content.active{display:block;}
+.sl-grid{display:grid;grid-template-columns:1fr 270px;gap:16px;}
+.speaker-box{background:linear-gradient(135deg,rgba(88,166,255,.06),transparent);border:1px solid rgba(88,166,255,.3);border-radius:var(--rl);padding:20px;text-align:center;margin-bottom:10px;box-shadow:0 0 20px rgba(88,166,255,.07);}
+.spk-name{font-size:18px;font-weight:700;color:var(--acc);}
+.spk-type{font-size:12px;color:var(--dim);margin-top:2px;}
+.timer-display{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0;letter-spacing:-1px;}
+.timer-display.ok{color:var(--acc);text-shadow:0 0 20px rgba(88,166,255,.3);}
+.timer-display.warn{color:var(--yel);text-shadow:0 0 20px rgba(227,179,65,.2);}
+.timer-display.over{color:var(--red);text-shadow:0 0 20px rgba(248,81,73,.3);}
+.timer-bar{height:5px;background:var(--bor);border-radius:3px;overflow:hidden;margin-bottom:10px;}
+.timer-fill{height:100%;border-radius:3px;transition:width .5s,background .5s;}
+.spk-btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
+.queue-list{max-height:300px;overflow-y:auto;}
+.qi{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--rs);margin-bottom:4px;background:var(--sur2);border:1px solid var(--bor);}
+.qi .pos{width:22px;height:22px;border-radius:50%;background:var(--sur3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--dim);flex-shrink:0;}
+.qi .qname{flex:1;font-size:13px;}
+.qi .qrm{background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;padding:0;}
+.qi .qrm:hover{color:var(--red);}
+.qi.next-up{border-color:var(--acc);background:var(--acc-d);}
+.qi.next-up .pos{background:var(--acc);color:#0d1117;}
+.dp-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;max-height:180px;overflow-y:auto;}
+.dp-chip{padding:4px 10px;border-radius:20px;border:1px solid var(--bor2);background:var(--sur2);color:var(--dim);font-size:12px;cursor:pointer;transition:all .1s;}
+.dp-chip:hover{border-color:var(--acc);color:var(--acc);}
+.dp-chip.in-queue{background:var(--acc-d);border-color:var(--acc);color:var(--acc);cursor:default;}
+.yield-area{background:var(--yel-d);border:1px solid var(--yel);border-radius:var(--r);padding:12px;margin-top:9px;}
+
+/* ── MOTIONS ── */
+.mo-grid{display:grid;grid-template-columns:1fr 300px;gap:16px;}
+.mo-form{background:var(--sur);border:1px solid var(--bor);border-radius:var(--rl);padding:16px;}
+.mf-row{margin-bottom:10px;}
+.mf-row input,.mf-row select,.mf-row textarea{width:100%;}
+.mf-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mot-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
+.mot-btn{padding:8px 10px;border-radius:var(--rs);border:1px solid var(--bor2);background:var(--sur2);color:var(--dim);font-size:12px;font-weight:500;cursor:pointer;transition:all .12s;text-align:center;}
+.mot-btn:hover{border-color:var(--acc);color:var(--txt);}
+.mot-btn.sel-mot{background:var(--acc-d);border-color:var(--acc);color:var(--acc);font-weight:600;}
+.mot-btn .mico{display:block;font-size:16px;margin-bottom:3px;}
+.vote-tally{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:10px 0;}
+.vt-box{text-align:center;border-radius:var(--rs);padding:9px;border:1px solid var(--bor);}
+.vt-for{background:var(--grn-d);border-color:var(--grn);}
+.vt-ag{background:var(--red-d);border-color:var(--red);}
+.vt-abs{background:var(--sur2);}
+.vt-num{font-size:22px;font-weight:800;}
+.vt-for .vt-num{color:var(--grn);}
+.vt-ag .vt-num{color:var(--red);}
+.vt-abs .vt-num{color:var(--dim);}
+.vt-lbl{font-size:11px;color:var(--dim);margin-top:1px;}
+.voter-row{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:3px;}
+.voter-row:hover{background:var(--sur2);}
+.v-btn{padding:2px 8px;border-radius:20px;border:1px solid transparent;background:transparent;color:var(--dim);cursor:pointer;font-size:11px;transition:all .1s;}
+.v-btn:hover{border-color:var(--bor2);}
+.v-btn.vf{border-color:var(--grn);background:var(--grn-d);color:var(--grn);}
+.v-btn.va{border-color:var(--red);background:var(--red-d);color:var(--red);}
+.v-btn.vab{border-color:var(--yel);background:var(--yel-d);color:var(--yel);}
+.ml-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;font-size:12px;border-bottom:1px solid var(--bor);border-radius:3px;}
+.ml-item:last-child{border-bottom:none;}
+.ml-res{font-weight:600;font-size:11px;padding:1px 6px;border-radius:20px;}
+.ml-res.passed{background:var(--grn-d);color:var(--grn);}
+.ml-res.failed{background:var(--red-d);color:var(--red);}
+
+/* ── CAUCUS ── */
+.cau-center{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0;}
+.cau-badge{font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;border:1px solid;}
+.cau-badge.mod{background:var(--acc-d);border-color:var(--gold);color:var(--gold);}
+.cau-badge.unmod{background:var(--acc-d);border-color:var(--gold);color:var(--gold);}
+.cau-badge.gmod{background:var(--pur-d);border-color:var(--pur);color:var(--pur);}
+.cau-badge.rr{background:var(--grn-d);border-color:var(--grn);color:var(--grn);}
+.cau-time{font-size:60px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-2px;}
+.cau-sub{font-size:30px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;}
+.cau-spk-box{background:linear-gradient(135deg,rgba(88,166,255,.07),transparent);border:1px solid rgba(88,166,255,.25);border-radius:var(--r);padding:12px 16px;text-align:center;}
+.cau-spk-name{font-size:20px;font-weight:700;color:var(--acc);}
+.cau-queue-wrap{display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto;}
+.cau-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.rr-progress{background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:12px;width:100%;max-width:500px;}
+
+/* ── VOTING TAB ── */
+.vote-tab-grid{display:grid;grid-template-columns:1fr 300px;gap:16px;}
+.res-card{background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:12px;margin-bottom:8px;cursor:pointer;transition:border-color .12s;}
+.res-card:hover{border-color:var(--acc);}
+.res-card.active-vote{border-color:var(--acc);background:var(--acc-d);}
+.res-card.passed{border-color:var(--grn);background:var(--grn-d);}
+.res-card.failed{border-color:var(--red);background:var(--red-d);}
+.veto-row{background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.3);border-radius:var(--rs);padding:6px 10px;font-size:12px;margin-bottom:8px;}
+
+/* ── MARKING ── */
+.mark-layout{display:grid;grid-template-columns:220px 1fr 210px;gap:16px;align-items:start;}
+.cr-item{display:flex;align-items:center;gap:7px;background:var(--sur2);border:1px solid var(--bor);border-radius:var(--rs);padding:7px 10px;margin-bottom:4px;}
+.cr-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.cr-name{flex:1;font-size:13px;font-weight:500;}
+.cr-max{font-size:11px;color:var(--dim);padding:1px 5px;background:var(--sur);border-radius:3px;}
+.cr-rm{background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;padding:0;}
+.cr-rm:hover{color:var(--red);}
+.sw{overflow-x:auto;border:1px solid var(--bor);border-radius:var(--r);}
+table.sc{width:100%;border-collapse:collapse;min-width:520px;font-size:13px;}
+table.sc thead th{background:var(--sur2);color:var(--dim);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:9px 10px;text-align:left;border-bottom:1px solid var(--bor2);white-space:nowrap;position:sticky;top:0;z-index:5;}
+table.sc thead th.tc{text-align:center;}
+table.sc tbody td{padding:7px 10px;border-bottom:1px solid var(--bor);vertical-align:middle;}
+table.sc tbody tr:last-child td{border-bottom:none;}
+table.sc tbody tr:hover td{background:rgba(255,255,255,.015);}
+.sstepper{display:flex;align-items:center;gap:3px;justify-content:center;}
+.sstepper button{width:22px;height:22px;border-radius:4px;border:1px solid var(--bor2);background:var(--sur);color:var(--dim);cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .1s;flex-shrink:0;}
+.sstepper button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-d);}
+.sstepper input{width:42px;border-radius:4px;padding:4px;font-size:13px;font-weight:600;text-align:center;}
+.tdisplay{font-weight:700;font-size:14px;text-align:center;}
+.ri{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin:0 auto;}
+.ri-1{background:rgba(245,200,66,.2);color:var(--gold);}
+.ri-2{background:rgba(173,186,199,.2);color:var(--sil);}
+.ri-3{background:rgba(205,127,50,.2);color:var(--bro);}
+.ri-o{background:var(--sur2);color:var(--dim);}
+.lb-item{display:flex;align-items:center;gap:8px;padding:7px;border-radius:var(--rs);margin-bottom:2px;transition:background .1s;}
+.lb-item:hover{background:var(--sur2);}
+.lb-rnk{width:20px;text-align:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.lb-inf{flex:1;min-width:0;}
+.lb-nm{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lb-bar{height:3px;background:var(--bor);border-radius:2px;margin-top:3px;overflow:hidden;}
+.lb-fill{height:100%;border-radius:2px;transition:width .4s;}
+.lb-sc{font-weight:700;font-size:13px;color:var(--grn);flex-shrink:0;}
+.smg{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.sm{background:var(--sur2);border:1px solid var(--bor);border-radius:var(--rs);padding:9px;text-align:center;}
+.sm .v{font-size:17px;font-weight:700;}
+.sm .l{font-size:10px;color:var(--dim);margin-top:2px;}
+.ai-panel{border:1px solid var(--pur);background:var(--pur-d);border-radius:var(--r);padding:14px;}
+.tog-wrap{position:relative;width:40px;height:22px;cursor:pointer;flex-shrink:0;}
+.tog-wrap input{opacity:0;width:0;height:0;}
+.tog-sl{position:absolute;inset:0;background:var(--bor2);border-radius:11px;transition:.3s;}
+.tog-sl:before{content:"";position:absolute;width:16px;height:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+input:checked+.tog-sl{background:var(--pur);}
+input:checked+.tog-sl:before{transform:translateX(18px);}
+.ai-result{background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:14px;margin-top:10px;}
+.asr{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--bor);}
+.asr:last-child{border-bottom:none;}
+.asr-nm{flex:1;font-size:13px;}
+.asr-sc{font-weight:700;font-size:14px;color:var(--acc);}
+@media(max-width:900px){.cau-mod-grid{grid-template-columns:1fr!important;}}
+.asr-ap{background:none;border:1px solid var(--grn);color:var(--grn);border-radius:20px;padding:2px 8px;font-size:11px;cursor:pointer;transition:all .12s;}
+.asr-ap:hover{background:var(--grn-d);}
+.ai-fb{font-size:12px;color:var(--dim);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px solid var(--bor);}
+.spin{display:inline-block;animation:spin 1s linear infinite;font-size:22px;}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* ── MODALS ── */
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.mbg.open{display:flex;}
+.modal{background:var(--sur);border:1px solid rgba(88,166,255,.15);border-radius:var(--rl);width:100%;max-width:500px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03);}
+.mhd{padding:16px 20px 12px;border-bottom:1px solid var(--bor);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.mhd h2{font-size:15px;font-weight:700;}
+.mcl{background:none;border:none;color:var(--dim);cursor:pointer;font-size:18px;line-height:1;}
+.mcl:hover{color:var(--txt);}
+.mbd{padding:16px 20px;overflow-y:auto;flex:1;}
+.mft{padding:12px 20px;border-top:1px solid var(--bor);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;}
+.tcg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.tc{background:var(--sur2);border:2px solid var(--bor);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .14s;}
+.tc:hover{border-color:var(--acc);}
+.tc:hover{border-color:var(--acc);}
+.tc.sel-tc{border-color:var(--acc);background:var(--acc-d);}
+.tc-ico{font-size:22px;margin-bottom:5px;}
+.tc-nm{font-weight:700;font-size:13px;}
+.tc-ds{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.4;}
+.tc-ct{font-size:11px;color:var(--acc);margin-top:4px;font-weight:600;}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--sur2);border:1px solid var(--bor2);border-radius:var(--r);padding:11px 16px;font-size:13px;color:var(--txt);z-index:999;opacity:0;transform:translateY(10px);transition:all .22s;pointer-events:none;display:flex;align-items:center;gap:7px;max-width:310px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.ok{border-color:var(--grn);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 12px rgba(52,208,88,.15);}
+.toast.err{border-color:var(--red);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 12px rgba(248,81,73,.15);}
+@media(max-width:900px){.setup-grid,.rc-layout,.sl-grid,.mo-grid,.vote-tab-grid,.mark-layout{grid-template-columns:1fr!important;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-logo" id="brand-logo">ILO</div>
+    <span>MUN Command</span>
+    <span class="badge badge-ilo" id="nav-badge">ILO</span>
+  </div>
+  <div class="nav-steps">
+    <div class="ns active" id="ns-setup" onclick="goPage('setup')"><div class="sn">1</div> Setup</div>
+    <span class="sa">›</span>
+    <div class="ns" id="ns-roll" onclick="goPage('roll')"><div class="sn">2</div> Roll Call</div>
+    <span class="sa">›</span>
+    <div class="ns" id="ns-sess" onclick="goPage('sess')"><div class="sn">3</div> Session</div>
+    <span class="sa">›</span>
+    <div class="ns" id="ns-mark" onclick="goPage('mark')"><div class="sn">4</div> Marking</div>
+  </div>
+  <div class="nav-r">
+    <span class="cpill" id="nbadge" style="display:none">0</span>
+  </div>
+</nav>
+
+<!-- ══ SETUP ══ -->
+<div class="page active" id="pg-setup">
+  <div class="hero" id="hero-banner" style="background:linear-gradient(135deg,var(--ilo) 0%,#1e3a7a 60%,#1a2744 100%);">
+    <div class="hero-icon" id="hero-icon">🌐</div>
+    <div class="hero-text">
+      <h1 id="hero-title">International Labour Organization — Governing Body</h1>
+      <p id="hero-desc">Load the ILO preset or switch to Security Council. Select delegates, then proceed to Roll Call.</p>
+      <div class="hero-btns">
+        <button class="btn btn-ilo btn-lg" onclick="loadILO()">⚡ Load ILO Governing Body</button>
+        <button class="btn btn-sc btn-lg" onclick="loadSC()">🛡️ Load Security Council</button>
+        <button class="btn btn-lg" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;" onclick="openModal('m-tmpl')">📋 Templates</button>
+        <button class="btn btn-lg" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;" onclick="document.getElementById('fin').click()">📂 From File</button>
+        <input type="file" id="fin" accept=".json,.csv,.txt" style="display:none" onchange="loadFile(event)"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="setup-grid">
+    <div class="card">
+      <div class="sec-hd">
+        <div class="sec-t">🌍 Select Delegates</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="selectAll()">All Visible</button>
+          <button class="btn btn-sm btn-ghost" onclick="clearAll()">Clear</button>
+        </div>
+      </div>
+      <div class="srw"><span class="si">🔍</span><input type="text" id="csrch" placeholder="Search countries…" oninput="renderGrid()"/></div>
+      <div class="fil-row">
+        <span style="font-size:11px;color:var(--dim);">Filter:</span>
+        <div class="fc on" id="fa" onclick="setF('all',this)">All</div>
+        <div class="fc" id="fi" onclick="setF('ilo',this)">🔵 ILO</div>
+        <div class="fc" id="fsc" onclick="setF('sc',this)">🛡️ SC</div>
+        <div class="fc" id="fsel" onclick="setF('sel',this)">✓ Selected</div>
+        <div class="fc" id="fcu" onclick="setF('cust',this)">⭐ Custom</div>
+      </div>
+      <div class="cg" id="cgrid"></div>
+      <hr/>
+      <div class="sec-t" style="font-size:13px;margin-bottom:8px;">⭐ Add Custom Delegate / Organisation</div>
+      <div style="display:flex;gap:7px;">
+        <input type="text" id="cusin" placeholder='e.g. "Workers Group", "Employer Delegate"' onkeydown="if(event.key==='Enter')addCustom()" style="flex:1;"/>
+        <button class="btn btn-pri" onclick="addCustom()">+ Add</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card-sm">
+        <div class="stat-box" style="background:transparent;border:none;padding:4px 0 10px;">
+          <div class="snum" id="snum">0</div>
+          <div class="slbl">Delegates Selected</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:12px;color:var(--dim);justify-content:center;margin-bottom:12px;">
+          <span>🌍 <span id="sst">0</span> states</span>
+          <span>⭐ <span id="scu">0</span> custom</span>
+        </div>
+        <button class="btn btn-grn btn-lg" style="width:100%;justify-content:center;" id="rcbtn" onclick="goToRollCall()" disabled>✅ Proceed to Roll Call →</button>
+        <p style="text-align:center;font-size:11px;color:var(--dim);margin-top:6px;">Need at least 2 delegates</p>
+      </div>
+      <div class="card-sm" style="flex:1;">
+        <div class="sec-hd" style="margin-bottom:8px;">
+          <div class="sec-t" style="font-size:13px;">Your Committee <span class="cpill" id="dpill">0</span></div>
+          <button class="btn btn-sm btn-red" onclick="clearAll()">Clear</button>
+        </div>
+        <div class="sel-scr" id="sellist">
+          <div class="es"><div class="ei">🌍</div><strong>No delegates yet</strong>Click countries or use a preset</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROLL CALL ══ -->
+<div class="page" id="pg-roll">
+  <div class="rc-layout">
+    <div class="card">
+      <div class="sec-hd">
+        <div class="sec-t">📋 Roll Call</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-grn" onclick="markAllPresent()">✓ All Present</button>
+          <button class="btn btn-sm btn-ghost" onclick="markAllAbsent()">✗ All Absent</button>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--dim);margin-bottom:10px;">
+        <span style="color:var(--grn);">■ Present</span> — vote For/Against/Abstain &nbsp;|&nbsp;
+        <span style="color:var(--yel);">■ P&V</span> — Present & Voting (no abstain) &nbsp;|&nbsp;
+        <span style="color:var(--red);">■ Absent</span>
+      </p>
+      <div id="rclist"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="quorum-box">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;">📊 Quorum Status</div>
+        <div class="qrow"><span>Total</span><span class="qval" id="q-total">0</span></div>
+        <div class="qrow"><span>Present</span><span class="qval" id="q-pres" style="color:var(--grn)">0</span></div>
+        <div class="qrow"><span>Present & Voting</span><span class="qval" id="q-pv" style="color:var(--yel)">0</span></div>
+        <div class="qrow"><span>Absent</span><span class="qval" id="q-abs" style="color:var(--red)">0</span></div>
+        <div class="qrow"><span>Simple Majority</span><span class="qval" id="q-maj">0</span></div>
+        <div class="qrow"><span>Quorum</span><span id="q-ok" style="font-weight:700">—</span></div>
+      </div>
+      <div class="card-sm">
+        <button class="btn btn-grn" style="width:100%;justify-content:center;" id="sess-btn" onclick="goToSession()" disabled>▶ Open Session →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESSION ══ -->
+<div class="page" id="pg-sess">
+  <!-- Status Bar -->
+  <div class="sess-hd">
+    <span style="font-size:13px;font-weight:600;">Session</span>
+    <div class="sess-stat live" id="stat-pres">⬤ 0 Present</div>
+    <div class="sess-stat" id="stat-spk">🎙️ No speaker</div>
+    <div class="sess-stat" id="stat-cau">⏱️ No caucus</div>
+    <div class="sess-stat" id="stat-mot">📜 No motion</div>
+    <div style="margin-left:auto;">
+      <button class="btn btn-sm" onclick="goPage('mark')">📊 Go to Marking →</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="sess-tabs">
+    <button class="stab active" id="st-sl" onclick="sessTab('sl')">🎙️ Speakers List</button>
+    <button class="stab" id="st-mo" onclick="sessTab('mo')">📜 Motions</button>
+    <button class="stab" id="st-ca" onclick="sessTab('ca')">⏱️ Caucus</button>
+    <button class="stab" id="st-vt" onclick="sessTab('vt')">🗳️ Voting</button>
+  </div>
+
+  <!-- Speakers List -->
+  <div class="sess-content active" id="sc-sl">
+    <div class="sl-grid">
+      <div>
+        <div id="spk-box">
+          <div class="es"><div class="ei">🎙️</div><strong>No speaker active</strong><button class="btn btn-pri" style="margin-top:10px;" onclick="nextSpeaker()">▶ Call First Speaker</button></div>
+        </div>
+        <div class="card-sm" style="margin-top:10px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;color:var(--dim);white-space:nowrap;">Speaking time:</span>
+            <button class="btn btn-sm" onclick="setSpeakingTime(60)">1 min</button>
+            <button class="btn btn-sm" onclick="setSpeakingTime(90)">90 s</button>
+            <button class="btn btn-sm" onclick="setSpeakingTime(120)">2 min</button>
+            <button class="btn btn-sm" onclick="setSpeakingTime(180)">3 min</button>
+            <input type="number" id="custom-time" value="90" min="10" max="600" style="width:58px;" oninput="setSpeakingTime(parseInt(this.value)||90)"/>
+            <span style="font-size:12px;color:var(--dim);">sec</span>
+          </div>
+        </div>
+        <div id="yield-area" style="display:none;" class="yield-area">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--yel);">⏎ Yield Remaining Time To:</div>
+          <div class="dp-wrap" id="yield-picker"></div>
+          <div style="display:flex;gap:7px;margin-top:8px;">
+            <button class="btn btn-sm btn-ghost" onclick="yieldToChair()">🪑 Chair</button>
+            <button class="btn btn-sm btn-ghost" onclick="yieldToQ()">❓ Questions</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-sm">
+        <div class="sec-hd" style="margin-bottom:8px;">
+          <div class="sec-t" style="font-size:13px;">📋 Queue <span class="cpill" id="qcount">0</span></div>
+          <button class="btn btn-sm btn-ghost" onclick="clearQueue()">Clear</button>
+        </div>
+        <div class="queue-list" id="queue-list">
+          <div class="es" style="padding:10px 0;"><div class="ei" style="font-size:18px;">📋</div><strong>Queue empty</strong></div>
+        </div>
+        <hr/>
+        <div style="font-size:12px;color:var(--dim);margin-bottom:6px;">➕ Add to Speakers List:</div>
+        <div class="dp-wrap" id="add-spk-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Motions -->
+  <div class="sess-content" id="sc-mo">
+    <div class="mo-grid">
+      <div>
+        <div id="active-mot-area">
+          <div class="es"><div class="ei">📜</div><strong>No active motion</strong>Raise one using the form →</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="sec-t" style="font-size:13px;margin-bottom:8px;">📂 Motion Log</div>
+          <div id="motion-log" style="max-height:220px;overflow-y:auto;background:var(--sur2);border:1px solid var(--bor);border-radius:var(--r);padding:4px 8px;">
+            <div style="font-size:12px;color:var(--dim);padding:8px 4px;">No motions raised yet.</div>
+          </div>
+        </div>
+      </div>
+      <div class="mo-form">
+        <div class="sec-t" style="font-size:13px;margin-bottom:12px;">📜 Raise a Motion</div>
+
+        <!-- Motion type grid -->
+        <div style="font-size:11px;color:var(--dim);margin-bottom:6px;">Select motion type:</div>
+        <div class="mot-type-grid" id="mot-type-grid">
+          <div class="mot-btn sel-mot" id="mt-mod" onclick="selectMotType('mod')"><span class="mico">🔵</span>Moderated Caucus</div>
+          <div class="mot-btn" id="mt-unmod" onclick="selectMotType('unmod')"><span class="mico">🟡</span>Unmod Caucus</div>
+          <div class="mot-btn" id="mt-gmod" onclick="selectMotType('gmod')"><span class="mico">🟣</span>Gentleman's Mod</div>
+          <div class="mot-btn" id="mt-rr" onclick="selectMotType('rr')"><span class="mico">🔄</span>Round Robin</div>
+          <div class="mot-btn" id="mt-ext_mod" onclick="selectMotType('ext_mod')"><span class="mico">⏩</span>Extend Mod</div>
+          <div class="mot-btn" id="mt-ext_unmod" onclick="selectMotType('ext_unmod')"><span class="mico">⏩</span>Extend Unmod</div>
+          <div class="mot-btn" id="mt-ext" onclick="selectMotType('ext')"><span class="mico">📋</span>Extend Spk List</div>
+          <div class="mot-btn" id="mt-close" onclick="selectMotType('close')"><span class="mico">🔒</span>Close Debate</div>
+          <div class="mot-btn" id="mt-sus" onclick="selectMotType('sus')"><span class="mico">⏸</span>Suspend Meeting</div>
+          <div class="mot-btn" id="mt-adj" onclick="selectMotType('adj')"><span class="mico">🚪</span>Adjourn Meeting</div>
+        </div>
+
+        <!-- Dynamic fields -->
+        <div id="mf-mod">
+          <div class="mf-row"><label>Topic</label><input type="text" id="mot-topic" placeholder="e.g. Child Labour Standards"/></div>
+          <div class="mf-2">
+            <div class="mf-row"><label>Total (min)</label><input type="number" id="mot-total" value="10" min="1" max="60"/></div>
+            <div class="mf-row"><label>Speaking (sec)</label><input type="number" id="mot-spkt" value="60" min="15" max="300"/></div>
+          </div>
+        </div>
+        <div id="mf-unmod" style="display:none;">
+          <div class="mf-row"><label>Total Time (min)</label><input type="number" id="mot-utotal" value="10" min="1" max="60"/></div>
+        </div>
+        <div id="mf-gmod" style="display:none;">
+          <div class="mf-row"><label>Topic</label><input type="text" id="mot-gtopic" placeholder="Discussion topic"/></div>
+          <div class="mf-2">
+            <div class="mf-row"><label>Total (min)</label><input type="number" id="mot-gtotal" value="10" min="1" max="60"/></div>
+            <div class="mf-row"><label>Speaking (sec)</label><input type="number" id="mot-gspkt" value="60" min="15" max="300"/></div>
+          </div>
+        </div>
+        <div id="mf-rr" style="display:none;">
+          <div class="mf-row"><label>Speaking Time per Delegate (sec)</label><input type="number" id="mot-rrspkt" value="60" min="15" max="300"/></div>
+        </div>
+        <div id="mf-ext_mod" style="display:none;">
+          <div class="mf-2">
+            <div class="mf-row"><label>Add Time (min)</label><input type="number" id="mot-extmod" value="5" min="1" max="30"/></div>
+            <div class="mf-row"><label>Speaking (sec)</label><input type="number" id="mot-extmodspk" value="60" min="15" max="300"/></div>
+          </div>
+        </div>
+        <div id="mf-ext_unmod" style="display:none;">
+          <div class="mf-row"><label>Add Time (min)</label><input type="number" id="mot-extunmod" value="5" min="1" max="30"/></div>
+        </div>
+
+        <div class="mf-row" style="margin-top:4px;">
+          <label>Proposed by</label>
+          <select id="mot-by"><option value="">— Select delegate —</option></select>
+        </div>
+        <button class="btn btn-pri" style="width:100%;justify-content:center;" onclick="raiseMotion()">📜 Raise Motion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Caucus -->
+  <div class="sess-content" id="sc-ca">
+    <div class="cau-center" id="caucus-display">
+      <div class="es"><div class="ei" style="font-size:46px;">⏱️</div><strong>No active caucus</strong>Pass a caucus motion to start</div>
+    </div>
+  </div>
+
+  <!-- Voting (Resolutions) -->
+  <div class="sess-content" id="sc-vt">
+    <div class="vote-tab-grid">
+      <div>
+        <div id="active-vote-area">
+          <div class="es"><div class="ei">🗳️</div><strong>No active vote</strong>Select a resolution from the list or add one →</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="sec-t" style="font-size:13px;margin-bottom:8px;">📂 Resolution / Working Paper Log</div>
+          <div id="res-log">
+            <div style="font-size:12px;color:var(--dim);padding:6px 0;">No resolutions added yet.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-sm">
+        <div class="sec-t" style="font-size:13px;margin-bottom:12px;">➕ Add Resolution / Working Paper</div>
+        <div class="mf-row">
+          <label>Type</label>
+          <select id="res-type">
+            <option value="DR">Draft Resolution (DR)</option>
+            <option value="WP">Working Paper (WP)</option>
+            <option value="AM">Amendment (AM)</option>
+          </select>
+        </div>
+        <div class="mf-row">
+          <label>ID (e.g. 1.1)</label>
+          <input type="text" id="res-id" placeholder="1.1"/>
+        </div>
+        <div class="mf-row">
+          <label>Title / Topic</label>
+          <input type="text" id="res-title" placeholder="e.g. Child Labour Standards"/>
+        </div>
+        <div class="mf-row">
+          <label>Submitted by</label>
+          <select id="res-by"><option value="">— Select delegate —</option></select>
+        </div>
+        <button class="btn btn-pri" style="width:100%;justify-content:center;" onclick="addResolution()">➕ Add & Open Vote</button>
+        <hr/>
+        <div id="veto-note" style="display:none;" class="veto-row">
+          <b style="color:var(--yel);">⚖️ UNSC Mode:</b> P5 veto applies on substantive matters. A single P5 "Against" vote defeats a DR.
+        </div>
+        <div style="font-size:12px;color:var(--dim);line-height:1.7;margin-top:6px;">
+          <b style="color:var(--txt);">DR</b> — needs simple majority<br>
+          <b style="color:var(--txt);">WP</b> — no formal vote required<br>
+          <b style="color:var(--txt);">AM</b> — majority of P&amp;V members
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MARKING ══ -->
+<div class="page" id="pg-mark">
+  <div class="mark-layout">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card-sm">
+        <div class="sec-t" style="margin-bottom:10px;">📋 Criteria</div>
+        <div id="crit-list"></div>
+        <hr/>
+        <div style="font-size:12px;font-weight:600;color:var(--dim);margin-bottom:6px;">➕ Add Criterion</div>
+        <input type="text" id="cr-name" placeholder="e.g. Opening Speech" style="margin-bottom:6px;width:100%;"/>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <label style="font-size:12px;color:var(--dim);white-space:nowrap;margin:0;">Max:</label>
+          <input type="number" id="cr-max" value="10" min="1" max="100" style="width:60px;"/>
+        </div>
+        <button class="btn btn-pri" style="width:100%;justify-content:center;" onclick="addCrit()">Add</button>
+      </div>
+      <div class="ai-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--pur);">🤖 AI Speech Scoring</div>
+            <div style="font-size:11px;color:var(--dim);margin-top:2px;">Paste speech → get scores</div>
+          </div>
+          <label class="tog-wrap"><input type="checkbox" id="ai-tog" onchange="toggleAI()"/><span class="tog-sl"></span></label>
+        </div>
+        <div id="ai-config" style="display:none;">
+          <div style="font-size:12px;color:var(--dim);margin-bottom:5px;">Anthropic API key:</div>
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <input type="password" id="ai-key" placeholder="sk-ant-…" style="flex:1;font-size:11px;"/>
+            <button class="btn btn-sm" onclick="saveKey()">Save</button>
+          </div>
+          <div style="font-size:11px;color:var(--dim);line-height:1.5;">Free at <b style="color:var(--pur);">console.anthropic.com</b></div>
+        </div>
+      </div>
+      <div class="card-sm">
+        <div class="sec-t" style="font-size:13px;margin-bottom:8px;">⚡ Actions</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <button class="btn" onclick="resetScores()">🔄 Reset All Scores</button>
+          <button class="btn" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="btn btn-ghost" onclick="goPage('sess')">← Back to Session</button>
+        </div>
+      </div>
+      <div class="card-sm">
+        <div class="sec-t" style="font-size:13px;margin-bottom:8px;">ℹ️ Score Guide</div>
+        <div style="font-size:12px;color:var(--dim);line-height:1.8;">
+          <b style="color:var(--txt);">9–10</b> Outstanding<br>
+          <b style="color:var(--txt);">7–8</b> Above average<br>
+          <b style="color:var(--txt);">5–6</b> Adequate<br>
+          <b style="color:var(--txt);">3–4</b> Below average<br>
+          <b style="color:var(--txt);">1–2</b> Minimal<br>
+          <b style="color:var(--txt);">0</b> Absent / N/A
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card-sm">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="sec-t" style="flex:1;">🗳️ Scores <span class="cpill" id="dpill">0</span></div>
+          <input type="text" id="msrch" placeholder="🔍 Filter…" style="width:120px;" oninput="renderScores()"/>
+          <button class="btn btn-sm" onclick="sortBy('name')">A→Z</button>
+          <button class="btn btn-sm" onclick="sortBy('score')">By Score</button>
+          <button class="btn btn-sm btn-pri" onclick="exportCSV()">⬇ CSV</button>
+        </div>
+      </div>
+      <div id="scores-wrap"></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card-sm">
+        <div class="sec-t" style="margin-bottom:10px;">🏆 Leaderboard</div>
+        <div id="lbwrap"></div>
+      </div>
+      <div class="card-sm">
+        <div class="sec-t" style="margin-bottom:10px;">📊 Stats</div>
+        <div class="smg">
+          <div class="sm"><div class="v" id="s-avg">—</div><div class="l">Avg</div></div>
+          <div class="sm"><div class="v" id="s-top">—</div><div class="l">Top</div></div>
+          <div class="sm"><div class="v" id="s-low">—</div><div class="l">Lowest</div></div>
+          <div class="sm"><div class="v" id="s-mkd">0</div><div class="l">Marked</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TEMPLATES MODAL ══ -->
+<div class="mbg" id="m-tmpl">
+  <div class="modal">
+    <div class="mhd"><h2>📋 Load Template</h2><button class="mcl" onclick="closeModal('m-tmpl')">✕</button></div>
+    <div class="mbd">
+      <div class="tcg" id="tcg"></div>
+      <p style="font-size:12px;color:var(--dim);">Replaces current committee (custom members kept).</p>
+    </div>
+    <div class="mft">
+      <button class="btn" onclick="closeModal('m-tmpl')">Cancel</button>
+      <button class="btn btn-pri" id="ta-btn" onclick="applyTemplate()" disabled>Load Template</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AI SCORING MODAL ══ -->
+<div class="mbg" id="m-ai">
+  <div class="modal" style="max-width:560px;">
+    <div class="mhd"><h2 id="ai-title">🤖 AI Score</h2><button class="mcl" onclick="closeModal('m-ai')">✕</button></div>
+    <div class="mbd">
+      <p style="font-size:13px;color:var(--dim);margin-bottom:10px;">Paste what the delegate said. AI suggests scores for each criterion.</p>
+      <textarea id="ai-speech" rows="6" placeholder="e.g. 'The delegation of Brazil firmly supports Convention No. 190…'" style="width:100%;resize:vertical;"></textarea>
+      <div id="ai-result-area"></div>
+    </div>
+    <div class="mft">
+      <button class="btn" onclick="closeModal('m-ai')">Close</button>
+      <button class="btn btn-pri" id="ai-submit" onclick="runAI()">🤖 Analyse Speech</button>
+      <button class="btn btn-grn" id="ai-apply-all" style="display:none;" onclick="applyAllAI()">✅ Apply All Scores</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+// ── DATA ──────────────────────────────────────────
+const UN_ALL=["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei Darussalam","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Côte d'Ivoire","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","DPR Korea","DR Congo","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Lao PDR","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Republic of Korea","Romania","Russian Federation","Rwanda","Saint Lucia","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Sudan","Spain","Sri Lanka","St. Kitts and Nevis","St. Vincent and the Grenadines","Sudan","Suriname","Sweden","Switzerland","Syrian Arab Republic","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Türkiye","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Venezuela","Viet Nam","Yemen","Zambia","Zimbabwe"];
+const ILO_GB=["Brazil","China","France","Germany","India","Italy","Japan","Russian Federation","United Kingdom","United States","Argentina","Bangladesh","Cameroon","Chile","Colombia","Egypt","Ethiopia","Ghana","Indonesia","Kenya","Malaysia","Mexico","Morocco","Nigeria","Pakistan","Peru","Philippines","Republic of Korea","Saudi Arabia","Senegal","South Africa","Spain","Sweden","Switzerland","Thailand","Türkiye","Ukraine","United Arab Emirates","Viet Nam","Zambia","Australia","Canada","Netherlands","Norway","Austria","Belgium"];
+const SC_P5=["China","France","Russian Federation","United Kingdom","United States"];
+const SC_ELECTED=["Algeria","Denmark","Greece","Guyana","Pakistan","Panama","Republic of Korea","Sierra Leone","Slovenia","Somalia"];
+const SC_ALL=[...SC_P5,...SC_ELECTED];
+const DEF_CRIT=[{id:'c1',name:'Opening Speech',max:10,color:'#4493f8'},{id:'c2',name:'ILO Standards Knowledge',max:10,color:'#3fb950'},{id:'c3',name:'Resolution Drafting',max:10,color:'#a371f7'},{id:'c4',name:'Diplomacy & Lobbying',max:10,color:'#f5c842'},{id:'c5',name:'Points & Motions',max:5,color:'#ff7b72'},{id:'c6',name:'Amendments',max:5,color:'#22d3a5'}];
+const SC_CRIT=[{id:'c1',name:'Opening Speech',max:10,color:'#4493f8'},{id:'c2',name:'Resolution Drafting',max:10,color:'#3fb950'},{id:'c3',name:'Working Papers',max:10,color:'#a371f7'},{id:'c4',name:'Diplomacy & Lobbying',max:10,color:'#f5c842'},{id:'c5',name:'Points & Motions',max:5,color:'#ff7b72'},{id:'c6',name:'Amendments',max:5,color:'#22d3a5'}];
+const TMPLS={ilo_gb:{name:"ILO Governing Body",icon:"🏛️",desc:"46 government members incl. all 10 permanent seats.",members:ILO_GB},unsc:{name:"UN Security Council",icon:"🛡️",desc:"P5 + 10 elected members (2025/2026).",members:[...SC_ALL]},g20:{name:"G20",icon:"💼",desc:"19 nations + EU.",members:["Argentina","Australia","Brazil","Canada","China","France","Germany","India","Indonesia","Italy","Japan","Republic of Korea","Mexico","Russian Federation","Saudi Arabia","South Africa","Türkiye","United Kingdom","United States"]},ga:{name:"General Assembly",icon:"🌐",desc:"All 193 UN member states.",members:[...UN_ALL]}};
+
+// ── STATE ──────────────────────────────────────────
+let S={
+  mode:'ilo',
+  committee:[],rollCall:{},
+  speakersList:[],currentSpeaker:null,speakerType:'primary',
+  speakingTime:90,timerInterval:null,timerLeft:0,
+  caucus:null,roundRobin:null,
+  motions:[],activeMotion:null,selMotType:'mod',
+  resolutions:[],activeRes:null,
+  criteria:DEF_CRIT.map(c=>({...c})),
+  scores:{},sortMode:'name',critCounter:20,
+  aiEnabled:false,aiKey:'',aiDelegate:null,aiScores:null,
+  selTemplate:null,activeFilter:'all'
+};
+
+// ── HELPERS ───────────────────────────────────────
+function e(s){return String(s).replace(/'/g,"\\'")}
+function fmt(s){return String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.max(0,s)%60).padStart(2,'0');}
+let _tt;
+function toast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.innerHTML=(type==='ok'?'✅ ':type==='err'?'❌ ':'ℹ️ ')+msg;
+  t.className=`toast show ${type}`;clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2800);
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mbg').forEach(m=>m.addEventListener('click',ev=>{if(ev.target===m)m.classList.remove('open');}));
+function presentDels(){return S.committee.filter(d=>S.rollCall[d.name]&&S.rollCall[d.name]!=='absent');}
+
+// ── NAV / PAGES ───────────────────────────────────
+function goPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.ns').forEach(x=>x.classList.remove('active'));
+  document.getElementById('pg-'+p).classList.add('active');
+  document.getElementById('ns-'+p).classList.add('active');
+  if(p==='mark'){renderScores();renderLB();}
+  if(p==='roll'){renderRollCall();}
+  if(p==='sess'){renderSessQueue();renderAddPicker();renderMotBySelect();renderResBy();updateSessStatus();}
+}
+function goToRollCall(){
+  if(S.committee.length<2){toast('Need at least 2 delegates','err');return;}
+  document.getElementById('ns-setup').classList.add('done');
+  S.committee.forEach(d=>{if(!S.rollCall[d.name])S.rollCall[d.name]='absent';});
+  goPage('roll');renderRollCall();toast('Roll Call opened ✓','ok');
+}
+function goToSession(){
+  const pres=S.committee.filter(d=>S.rollCall[d.name]&&S.rollCall[d.name]!=='absent');
+  if(pres.length<1){toast('No delegates marked present','err');return;}
+  document.getElementById('ns-roll').classList.add('done');
+  goPage('sess');toast(`Session opened — ${pres.length} present`,'ok');
+}
+function sessTab(t){
+  document.querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.sess-content').forEach(x=>x.classList.remove('active'));
+  document.getElementById('st-'+t).classList.add('active');
+  document.getElementById('sc-'+t).classList.add('active');
+  if(t==='sl'){renderSessQueue();renderAddPicker();}
+  if(t==='mo'){renderMotBySelect();renderActiveMotion();}
+  if(t==='ca'){renderCaucus();}
+  if(t==='vt'){renderResBy();renderResList();renderActiveVote();}
+}
+function updateSessStatus(){
+  const pres=presentDels();
+  const ps=document.getElementById('stat-pres'),ss=document.getElementById('stat-spk');
+  const cs=document.getElementById('stat-cau'),ms=document.getElementById('stat-mot');
+  if(ps)ps.textContent=`⬤ ${pres.length} Present`;
+  if(ss){ss.textContent=S.currentSpeaker?`🎙️ ${S.currentSpeaker}`:'🎙️ No speaker';ss.className='sess-stat'+(S.currentSpeaker?' live':'');}
+  if(cs){cs.textContent=S.caucus?`⏱️ ${S.caucus.type==='mod'?'Mod':S.caucus.type==='unmod'?'Unmod':S.caucus.type==='gmod'?"Gent's Mod":'Round Robin'}`:'⏱️ No caucus';cs.className='sess-stat'+(S.caucus?' warn':'');}
+  if(ms){ms.textContent=S.activeMotion?`📜 ${S.activeMotion.label}`:'📜 No motion';ms.className='sess-stat'+(S.activeMotion?' warn':'');}
+}
+
+// ── COMMITTEE SETUP ───────────────────────────────
+function mkDel(n){return{name:n,type:'state',iloMember:ILO_GB.includes(n),scMember:SC_ALL.includes(n),p5:SC_P5.includes(n)};}
+function loadILO(){
+  const c=S.committee.filter(d=>d.type==='custom');
+  S.committee=[...ILO_GB.map(n=>mkDel(n)),...c];
+  S.mode='ilo';S.criteria=DEF_CRIT.map(c=>({...c}));S.critCounter=20;
+  renderCritList();updateNavBadge();syncUI();toast(`ILO Governing Body loaded — ${ILO_GB.length} members`,'ok');
+}
+function loadSC(){
+  const c=S.committee.filter(d=>d.type==='custom');
+  S.committee=[...SC_ALL.map(n=>mkDel(n)),...c];
+  S.mode='sc';S.criteria=SC_CRIT.map(c=>({...c}));S.critCounter=20;
+  renderCritList();updateNavBadge();syncUI();toast(`🛡️ Security Council loaded — 15 members`,'ok');
+}
+function updateNavBadge(){
+  const badge=document.getElementById('nav-badge'),logo=document.getElementById('brand-logo');
+  const hero=document.getElementById('hero-banner'),icon=document.getElementById('hero-icon');
+  const title=document.getElementById('hero-title'),desc=document.getElementById('hero-desc');
+  const vn=document.getElementById('veto-note');
+  if(S.mode==='sc'){
+    if(badge){badge.textContent='UNSC';badge.className='badge badge-sc';}
+    if(logo){logo.textContent='SC';logo.style.background='var(--sc)';}
+    if(hero)hero.style.background='linear-gradient(135deg,var(--sc) 0%,#1a4a7a 60%,#1a2744 100%)';
+    if(title)title.textContent='UN Security Council — Committee Setup';
+    if(desc)desc.textContent='P5 permanent members (with veto power) highlighted in gold. 10 elected members (2025/2026).';
+    if(icon)icon.textContent='🛡️';
+    if(vn)vn.style.display='block';
+  } else {
+    if(badge){badge.textContent='ILO';badge.className='badge badge-ilo';}
+    if(logo){logo.textContent='ILO';logo.style.background='var(--ilo)';}
+    if(hero)hero.style.background='linear-gradient(135deg,var(--ilo) 0%,#1e3a7a 60%,#1a2744 100%)';
+    if(title)title.textContent='International Labour Organization — Governing Body';
+    if(desc)desc.textContent='Load the ILO preset or switch to Security Council. Select delegates, then proceed to Roll Call.';
+    if(icon)icon.textContent='🌐';
+    if(vn)vn.style.display='none';
+  }
+}
+function toggleCountry(name){
+  const i=S.committee.findIndex(d=>d.name===name);
+  if(i>=0)S.committee.splice(i,1);else S.committee.push(mkDel(name));
+  syncUI();
+}
+function addCustom(){
+  const inp=document.getElementById('cusin'),name=inp.value.trim();if(!name)return;
+  if(S.committee.some(d=>d.name.toLowerCase()===name.toLowerCase())){toast('Already added','err');return;}
+  S.committee.push({name,type:'custom',iloMember:false,scMember:false,p5:false});inp.value='';
+  syncUI();toast(`"${name}" added`,'ok');
+}
+function removeDelegate(i){S.committee.splice(i,1);syncUI();}
+function clearAll(){if(!S.committee.length)return;if(!confirm('Remove all delegates?'))return;S.committee=[];syncUI();}
+function selectAll(){
+  const q=(document.getElementById('csrch')?.value||'').toLowerCase();
+  UN_ALL.filter(n=>n.toLowerCase().includes(q)).forEach(n=>{if(!S.committee.some(d=>d.name===n))S.committee.push(mkDel(n));});
+  syncUI();
+}
+function setF(f,el){
+  S.activeFilter=f;
+  document.querySelectorAll('.fc').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderGrid();
+}
+function syncUI(){
+  renderGrid();renderSelectedList();renderScores();renderLB();
+  const n=S.committee.length;
+  document.getElementById('snum').textContent=n;
+  document.getElementById('sst').textContent=S.committee.filter(d=>d.type==='state').length;
+  document.getElementById('scu').textContent=S.committee.filter(d=>d.type==='custom').length;
+  const b=document.getElementById('nbadge');b.textContent=n;b.style.display=n>0?'inline':'none';
+  document.getElementById('rcbtn').disabled=n<2;
+  document.getElementById('dpill').textContent=n;
+}
+function renderGrid(){
+  const q=(document.getElementById('csrch')?.value||'').toLowerCase();
+  const grid=document.getElementById('cgrid');
+  let src=UN_ALL;
+  if(S.activeFilter==='ilo')src=UN_ALL.filter(n=>ILO_GB.includes(n));
+  else if(S.activeFilter==='sc')src=SC_ALL;
+  else if(S.activeFilter==='sel')src=S.committee.filter(d=>d.type==='state').map(d=>d.name);
+  else if(S.activeFilter==='cust')src=[];
+  const filt=src.filter(n=>n.toLowerCase().includes(q));
+  const custs=(S.activeFilter==='cust'||S.activeFilter==='all')?S.committee.filter(d=>d.type==='custom'&&d.name.toLowerCase().includes(q)):[];
+  let h=custs.map(d=>`<div class="cc sel" onclick="toggleCountry('${e(d.name)}')">⭐ ${d.name}</div>`).join('');
+  h+=filt.map(name=>{
+    const isSel=S.committee.some(d=>d.name===name),isIlo=ILO_GB.includes(name),isP5=SC_P5.includes(name),isSC=SC_ALL.includes(name);
+    let cls='cc';if(isSel)cls+=' sel';if(isP5)cls+=' p5-m';else if(isSC)cls+=' sc-m';else if(isIlo)cls+=' ilo-m';
+    return `<div class="${cls}" onclick="toggleCountry('${e(name)}')">${isP5?'⚖️ ':''}${name}</div>`;
+  }).join('');
+  grid.innerHTML=h||'<span style="color:var(--dim);font-size:12px;padding:10px;">No matches</span>';
+}
+function renderSelectedList(){
+  const el=document.getElementById('sellist');
+  if(!S.committee.length){el.innerHTML='<div class="es"><div class="ei">🌍</div><strong>No delegates yet</strong>Click countries or use a preset</div>';return;}
+  el.innerHTML=S.committee.map((d,i)=>{
+    const tCls=d.type==='custom'?'t-custom':d.p5?'t-p5':d.scMember?'t-sc':d.iloMember?'t-ilo':'t-state';
+    const tIco=d.type==='custom'?'⭐':d.p5?'⚖️':d.scMember?'🛡️':d.iloMember?'🔵':'🟢';
+    return `<div class="si-row${d.p5?' p5-row':''}">
+      <span class="tag ${tCls}">${tIco}</span>
+      <span class="sname">${d.name}</span>
+      ${d.p5?'<span class="p5-badge">VETO</span>':''}
+      <button class="srm" onclick="removeDelegate(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ── ROLL CALL ─────────────────────────────────────
+function markAllPresent(){S.committee.forEach(d=>{S.rollCall[d.name]='present';});renderRollCall();}
+function markAllAbsent(){S.committee.forEach(d=>{S.rollCall[d.name]='absent';});renderRollCall();}
+function setRC(name,status){S.rollCall[name]=status;renderRollCall();}
+function renderRollCall(){
+  const el=document.getElementById('rclist');
+  el.innerHTML=S.committee.map(d=>{
+    const st=S.rollCall[d.name]||'absent';
+    return `<div class="rc-item ${st}">
+      ${d.p5?'<span class="p5-badge" style="margin-right:4px;">P5</span>':''}
+      <span class="rc-name">${d.name}</span>
+      <div class="rc-btns">
+        <button class="rc-btn${st==='present'?' p-on':''}" onclick="setRC('${e(d.name)}','present')">Present</button>
+        <button class="rc-btn${st==='present_voting'?' pv-on':''}" onclick="setRC('${e(d.name)}','present_voting')">P&amp;V</button>
+        <button class="rc-btn${st==='absent'?' a-on':''}" onclick="setRC('${e(d.name)}','absent')">Absent</button>
+      </div>
+    </div>`;
+  }).join('');
+  const pres=S.committee.filter(d=>S.rollCall[d.name]==='present').length;
+  const pv=S.committee.filter(d=>S.rollCall[d.name]==='present_voting').length;
+  const abs=S.committee.filter(d=>S.rollCall[d.name]==='absent').length;
+  const total=S.committee.length,maj=Math.floor((pres+pv)/2)+1;
+  const quorum=(pres+pv)>=(Math.floor(total/2)+1);
+  document.getElementById('q-total').textContent=total;
+  document.getElementById('q-pres').textContent=pres;
+  document.getElementById('q-pv').textContent=pv;
+  document.getElementById('q-abs').textContent=abs;
+  document.getElementById('q-maj').textContent=maj;
+  const qok=document.getElementById('q-ok');
+  qok.textContent=quorum?'✅ Quorum met':'❌ No quorum';qok.style.color=quorum?'var(--grn)':'var(--red)';
+  document.getElementById('sess-btn').disabled=!quorum;
+}
+
+// ── SPEAKERS LIST ─────────────────────────────────
+function setSpeakingTime(sec){S.speakingTime=isNaN(sec)||sec<5?90:sec;document.getElementById('custom-time').value=S.speakingTime;}
+function renderSessQueue(){
+  const ql=document.getElementById('queue-list'),qc=document.getElementById('qcount');
+  qc.textContent=S.speakersList.length;
+  if(!S.speakersList.length){ql.innerHTML='<div class="es" style="padding:10px 0;"><div class="ei" style="font-size:18px;">📋</div><strong>Queue empty</strong></div>';return;}
+  ql.innerHTML=S.speakersList.map((name,i)=>`
+    <div class="qi${i===0?' next-up':''}">
+      <div class="pos">${i+1}</div>
+      <div class="qname">${name}</div>
+      <button class="qrm" onclick="removeFromQueue(${i})">✕</button>
+    </div>`).join('');
+  renderSpeakerBox();
+}
+function renderAddPicker(){
+  const el=document.getElementById('add-spk-wrap');
+  const dels=presentDels();
+  el.innerHTML=dels.length?dels.map(d=>`<div class="dp-chip" onclick="addToQueue('${e(d.name)}')">${d.name}</div>`).join(''):'<span style="font-size:12px;color:var(--dim);">Complete roll call first.</span>';
+}
+function addToQueue(name){
+  if(S.speakersList.includes(name)){toast(`${name} already in queue`,'err');return;}
+  S.speakersList.push(name);renderSessQueue();updateSessStatus();
+}
+function removeFromQueue(i){S.speakersList.splice(i,1);renderSessQueue();}
+function clearQueue(){if(!confirm('Clear speakers list?'))return;S.speakersList=[];stopTimer();S.currentSpeaker=null;renderSessQueue();}
+function nextSpeaker(){
+  stopTimer();
+  if(!S.speakersList.length){S.currentSpeaker=null;renderSpeakerBox();toast('Speakers list exhausted','ok');updateSessStatus();return;}
+  S.currentSpeaker=S.speakersList.shift();S.speakerType='primary';
+  S.timerLeft=S.speakingTime;
+  renderSessQueue();renderSpeakerBox();startTimer();
+  toast(`🎙️ Now speaking: ${S.currentSpeaker}`,'ok');updateSessStatus();
+}
+function startTimer(){
+  stopTimer();
+  S.timerInterval=setInterval(()=>{S.timerLeft--;updateTimerDisplay();if(S.timerLeft<=0){stopTimer();onTimerEnd();}},1000);
+}
+function stopTimer(){clearInterval(S.timerInterval);S.timerInterval=null;}
+function onTimerEnd(){toast(`⏰ Time's up — ${S.currentSpeaker}`,'ok');document.getElementById('yield-area').style.display='block';renderYieldPicker();}
+function updateTimerDisplay(){
+  const box=document.getElementById('spk-timer'),bar=document.getElementById('spk-bar');if(!box||!bar)return;
+  const left=Math.max(0,S.timerLeft),total=S.speakingTime,pct=Math.min(100,(left/total)*100);
+  box.textContent=fmt(left);
+  box.className='timer-display '+(left>total*.5?'ok':left>15?'warn':'over');
+  bar.style.width=pct+'%';bar.style.background=left>total*.5?'var(--grn)':left>15?'var(--yel)':'var(--red)';
+}
+function renderSpeakerBox(){
+  const el=document.getElementById('spk-box');
+  if(!S.currentSpeaker){
+    el.innerHTML=`<div class="es"><div class="ei">🎙️</div><strong>No speaker active</strong><button class="btn btn-pri" style="margin-top:10px;" onclick="nextSpeaker()">▶ Call Next Speaker</button></div>`;
+    document.getElementById('yield-area').style.display='none';return;
+  }
+  const pct=Math.min(100,(Math.max(0,S.timerLeft)/S.speakingTime)*100);
+  el.innerHTML=`<div class="speaker-box">
+    <div class="spk-name">🎙️ ${S.currentSpeaker}</div>
+    <div class="spk-type">${S.speakerType==='primary'?'Primary Speaker':'Secondary Speaker (Yield)'}</div>
+    <div class="timer-display ok" id="spk-timer">${fmt(S.timerLeft)}</div>
+    <div class="timer-bar"><div class="timer-fill" id="spk-bar" style="width:${pct}%;background:var(--grn);"></div></div>
+    <div class="spk-btns">
+      <button class="btn btn-pri" onclick="startTimer()">▶ Resume</button>
+      <button class="btn btn-yel" onclick="stopTimer()">⏸ Pause</button>
+      <button class="btn btn-grn" onclick="nextSpeaker()">⏭ Next</button>
+      <button class="btn" onclick="showYield()">⏎ Yield</button>
+      <button class="btn btn-red" onclick="endSpeaker()">✖ End</button>
+    </div>
+  </div>`;
+}
+function showYield(){document.getElementById('yield-area').style.display='block';renderYieldPicker();stopTimer();}
+function renderYieldPicker(){
+  const el=document.getElementById('yield-picker');
+  const dels=presentDels().filter(d=>d.name!==S.currentSpeaker);
+  el.innerHTML=dels.map(d=>`<div class="dp-chip" onclick="yieldTo('${e(d.name)}')">${d.name}</div>`).join('');
+}
+function yieldTo(name){
+  document.getElementById('yield-area').style.display='none';
+  S.currentSpeaker=name;S.speakerType='secondary';renderSpeakerBox();startTimer();
+  toast(`⏎ Yielded to ${name}`,'ok');updateSessStatus();
+}
+function yieldToChair(){document.getElementById('yield-area').style.display='none';endSpeaker();toast('⏎ Yielded to Chair','ok');}
+function yieldToQ(){document.getElementById('yield-area').style.display='none';stopTimer();toast('❓ Yield to questions','ok');}
+function endSpeaker(){stopTimer();S.currentSpeaker=null;document.getElementById('yield-area').style.display='none';renderSpeakerBox();renderSessQueue();updateSessStatus();}
+
+// ── MOTIONS ───────────────────────────────────────
+const MOT_LABELS={mod:'Moderated Caucus',unmod:'Unmoderated Caucus',gmod:"Gentleman's Mod Caucus",rr:'Round Robin',ext_mod:'Extend Mod Caucus',ext_unmod:'Extend Unmod Caucus',ext:'Extend Speakers List',close:'Close Debate',sus:'Suspend Meeting',adj:'Adjourn Meeting'};
+const MOT_FIELDS=['mod','unmod','gmod','rr','ext_mod','ext_unmod'];
+function selectMotType(t){
+  S.selMotType=t;
+  document.querySelectorAll('.mot-btn').forEach(b=>b.classList.remove('sel-mot'));
+  const el=document.getElementById('mt-'+t);if(el)el.classList.add('sel-mot');
+  MOT_FIELDS.forEach(f=>{const x=document.getElementById('mf-'+f);if(x)x.style.display='none';});
+  const show=document.getElementById('mf-'+t);if(show)show.style.display='block';
+}
+function renderMotBySelect(){
+  const sel=document.getElementById('mot-by');
+  sel.innerHTML='<option value="">— Select delegate —</option>'+presentDels().map(d=>`<option value="${e(d.name)}">${d.name}</option>`).join('');
+}
+function raiseMotion(){
+  const type=S.selMotType,by=document.getElementById('mot-by').value;
+  if(!by){toast('Select proposing delegate','err');return;}
+  let m={id:'m'+Date.now(),type,label:MOT_LABELS[type]||type,by,topic:null,totalMin:null,spkSec:null,votes:{for:0,against:0,abstain:0},voters:{},status:'voting'};
+  if(type==='mod'){m.topic=document.getElementById('mot-topic').value||'(no topic)';m.totalMin=parseInt(document.getElementById('mot-total').value)||10;m.spkSec=parseInt(document.getElementById('mot-spkt').value)||60;}
+  else if(type==='unmod'){m.totalMin=parseInt(document.getElementById('mot-utotal').value)||10;}
+  else if(type==='gmod'){m.topic=document.getElementById('mot-gtopic').value||'(no topic)';m.totalMin=parseInt(document.getElementById('mot-gtotal').value)||10;m.spkSec=parseInt(document.getElementById('mot-gspkt').value)||60;}
+  else if(type==='rr'){m.spkSec=parseInt(document.getElementById('mot-rrspkt').value)||60;}
+  else if(type==='ext_mod'){m.totalMin=parseInt(document.getElementById('mot-extmod').value)||5;m.spkSec=parseInt(document.getElementById('mot-extmodspk').value)||60;}
+  else if(type==='ext_unmod'){m.totalMin=parseInt(document.getElementById('mot-extunmod').value)||5;}
+  S.activeMotion=m;sessTab('mo');renderActiveMotion();toast(`📜 Motion: ${m.label}`,'ok');updateSessStatus();
+}
+function vote(v){
+  if(!S.activeMotion)return;
+  presentDels().forEach(d=>{if(!S.activeMotion.voters[d.name]){S.activeMotion.voters[d.name]=v;S.activeMotion.votes[v]++;}});
+  renderActiveMotion();
+}
+function voteOne(name,v){
+  if(!S.activeMotion)return;
+  if(S.activeMotion.voters[name])S.activeMotion.votes[S.activeMotion.voters[name]]--;
+  S.activeMotion.voters[name]=v;S.activeMotion.votes[v]++;renderActiveMotion();
+}
+function resolveMotion(pass){
+  if(!S.activeMotion)return;
+  S.activeMotion.status=pass?'passed':'failed';
+  S.motions.unshift({...S.activeMotion});
+  if(pass){
+    const t=S.activeMotion.type;
+    if(t==='mod'||t==='gmod'||t==='unmod')startCaucus(S.activeMotion);
+    else if(t==='rr')startRoundRobin(S.activeMotion);
+    else if(t==='ext_mod'&&S.caucus&&S.caucus.type==='mod'){S.caucus.totalLeft+=S.activeMotion.totalMin*60;S.caucus.totalSec+=S.activeMotion.totalMin*60;if(S.activeMotion.spkSec)S.caucus.spkSec=S.activeMotion.spkSec;toast(`⏩ Mod Caucus extended by ${S.activeMotion.totalMin} min`,'ok');}
+    else if(t==='ext_unmod'&&S.caucus&&S.caucus.type==='unmod'){S.caucus.totalLeft+=S.activeMotion.totalMin*60;toast(`⏩ Unmod Caucus extended by ${S.activeMotion.totalMin} min`,'ok');}
+  }
+  toast(pass?`✅ PASSED: ${S.activeMotion.label}`:`❌ FAILED: ${S.activeMotion.label}`,pass?'ok':'err');
+  S.activeMotion=null;renderActiveMotion();renderMotionLog();
+  updateSessStatus();
+  if(pass&&S.motions[0]&&['mod','unmod','gmod','rr'].includes(S.motions[0].type))sessTab('ca');
+}
+function renderActiveMotion(){
+  const el=document.getElementById('active-mot-area');
+  if(!S.activeMotion){el.innerHTML='<div class="es"><div class="ei">📜</div><strong>No active motion</strong>Raise one using the form →</div>';return;}
+  const m=S.activeMotion,pres=presentDels(),total=pres.length,maj=Math.floor(total/2)+1;
+  const voted=Object.keys(m.voters).length;
+  el.innerHTML=`<div class="card-sm" style="border-color:var(--acc);">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+      <div><b style="font-size:15px;">📜 ${m.label}</b><div style="font-size:12px;color:var(--dim);margin-top:2px;">Proposed by <b style="color:var(--txt)">${m.by}</b></div></div>
+      <span style="font-size:11px;background:var(--acc-d);color:var(--acc);padding:2px 8px;border-radius:20px;white-space:nowrap;">Need ${maj}</span>
+    </div>
+    ${m.topic?`<div style="font-size:12px;color:var(--dim);margin-bottom:5px;">Topic: <b style="color:var(--txt)">${m.topic}</b></div>`:''}
+    ${m.totalMin?`<div style="font-size:12px;color:var(--dim);margin-bottom:5px;">Duration: <b>${m.totalMin} min</b>${m.spkSec?` · Speaking: <b>${m.spkSec}s</b>`:''}</div>`:''}
+    <div style="font-size:12px;color:var(--dim);margin-bottom:8px;">Voted: <b>${voted}/${total}</b></div>
+    <div class="vote-tally">
+      <div class="vt-box vt-for"><div class="vt-num">${m.votes.for}</div><div class="vt-lbl">For</div></div>
+      <div class="vt-box vt-ag"><div class="vt-num">${m.votes.against}</div><div class="vt-lbl">Against</div></div>
+      <div class="vt-box vt-abs"><div class="vt-num">${m.votes.abstain}</div><div class="vt-lbl">Abstain</div></div>
+    </div>
+    <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;">
+      <button class="btn btn-sm btn-grn" onclick="vote('for')">✅ All For</button>
+      <button class="btn btn-sm btn-red" onclick="vote('against')">❌ All Against</button>
+      <button class="btn btn-sm btn-yel" onclick="vote('abstain')">⬜ All Abstain</button>
+    </div>
+    <div style="max-height:150px;overflow-y:auto;margin-bottom:10px;">
+      ${pres.map(d=>{const v=m.voters[d.name];return `<div class="voter-row">
+        ${d.p5?'<span class="p5-badge">P5</span>':''}
+        <span style="flex:1;font-size:12px;">${d.name}</span>
+        <button class="v-btn${v==='for'?' vf':''}" onclick="voteOne('${e(d.name)}','for')">For</button>
+        <button class="v-btn${v==='against'?' va':''}" onclick="voteOne('${e(d.name)}','against')">Against</button>
+        <button class="v-btn${v==='abstain'?' vab':''}" onclick="voteOne('${e(d.name)}','abstain')">Abstain</button>
+      </div>`;}).join('')}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-grn" onclick="resolveMotion(true)">✅ Pass</button>
+      <button class="btn btn-red" onclick="resolveMotion(false)">❌ Fail</button>
+    </div>
+  </div>`;
+}
+function renderMotionLog(){
+  const el=document.getElementById('motion-log');
+  if(!S.motions.length){el.innerHTML='<div style="font-size:12px;color:var(--dim);padding:8px 4px;">No motions yet.</div>';return;}
+  el.innerHTML=S.motions.map(m=>`<div class="ml-item">
+    <span style="font-size:15px;">${m.status==='passed'?'✅':'❌'}</span>
+    <div><span class="ml-res ${m.status}">${m.status.toUpperCase()}</span> <b>${m.label}</b>${m.topic?' — '+m.topic:''} <span style="color:var(--dim);">by ${m.by}</span></div>
+  </div>`).join('');
+}
+
+// ── CAUCUS ────────────────────────────────────────
+function startCaucus(m){
+  if(S.caucus?.interval)clearInterval(S.caucus.interval);
+  if(S.roundRobin?.interval)clearInterval(S.roundRobin.interval);S.roundRobin=null;
+  S.caucus={type:m.type,topic:m.topic,totalSec:m.totalMin*60,spkSec:m.spkSec||0,totalLeft:m.totalMin*60,spkLeft:m.spkSec||0,paused:true,interval:null,gmodNominated:null,caucusSpeakers:[],caucusCurrentSpk:null};
+  renderCaucus();updateSessStatus();
+}
+function startRoundRobin(m){
+  if(S.caucus?.interval)clearInterval(S.caucus.interval);S.caucus=null;
+  if(S.roundRobin?.interval)clearInterval(S.roundRobin.interval);
+  const queue=[...presentDels().map(d=>d.name)];
+  S.roundRobin={spkSec:m.spkSec||60,queue,current:null,done:[],timeLeft:0,paused:true,interval:null};
+  renderCaucus();updateSessStatus();
+}
+function renderCaucus(){
+  const el=document.getElementById('caucus-display');
+  if(S.roundRobin){renderRoundRobin(el);return;}
+  if(!S.caucus){el.innerHTML='<div class="es"><div class="ei" style="font-size:46px;">⏱️</div><strong>No active caucus</strong>Pass a caucus motion to start</div>';return;}
+  const c=S.caucus;
+  const badgeCls={mod:'mod',unmod:'unmod',gmod:'gmod'}[c.type]||'mod';
+  const badgeLbl={mod:'🔵 Moderated Caucus',unmod:'🟡 Unmoderated Caucus',gmod:"🟣 Gentleman's Mod Caucus"}[c.type]||c.type;
+
+  if(c.type==='unmod'){
+    // Simple unmod: just total timer
+    el.innerHTML=`<div class="cau-center">
+      <div class="cau-badge unmod">${badgeLbl}</div>
+      ${c.topic?`<div style="font-size:14px;color:var(--dim);">Topic: <b style="color:var(--txt)">${c.topic}</b></div>`:''}
+      <div style="text-align:center;">
+        <div style="font-size:12px;color:var(--dim);margin-bottom:6px;">Time Remaining</div>
+        <div class="cau-time" id="cau-total">${fmt(c.totalLeft)}</div>
+      </div>
+      <div class="cau-btns">
+        ${c.paused?`<button class="btn btn-grn btn-lg" onclick="resumeCaucus()">▶ Start / Resume</button>`:`<button class="btn btn-yel btn-lg" onclick="pauseCaucus()">⏸ Pause</button>`}
+        <button class="btn btn-red btn-lg" onclick="endCaucus()">✖ End Caucus</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // Mod / Gmod: full speaker management layout
+  const pres=presentDels();
+  const inQueue=c.caucusSpeakers||[];
+  const notInQueue=pres.filter(d=>!inQueue.includes(d.name)&&d.name!==c.caucusCurrentSpk);
+
+  el.innerHTML=`<div class="cau-mod-grid">
+    <!-- Left column: timers + current speaker + controls -->
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div class="cau-badge ${badgeCls}">${badgeLbl}</div>
+        ${c.topic?`<div style="font-size:12px;color:var(--dim);">Topic: <b style="color:var(--txt)">${c.topic}</b></div>`:''}
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="card-sm" style="text-align:center;padding:12px 10px;">
+          <div style="font-size:11px;color:var(--dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;">Total Time</div>
+          <div class="cau-time" id="cau-total" style="font-size:40px;">${fmt(c.totalLeft)}</div>
+        </div>
+        <div class="card-sm" style="text-align:center;padding:12px 10px;">
+          <div style="font-size:11px;color:var(--dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;">Speaker Time</div>
+          <div class="cau-sub" id="cau-spk" style="font-size:40px;">${fmt(c.spkLeft)}</div>
+        </div>
+      </div>
+
+      <!-- Current speaker box -->
+      <div class="cau-spk-box" style="margin-bottom:12px;${c.caucusCurrentSpk?'':'border-style:dashed;opacity:.7;'}">
+        ${c.caucusCurrentSpk?`
+          <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;">🎙️ Now Speaking</div>
+          <div class="cau-spk-name">${c.caucusCurrentSpk}</div>
+        `:`<div style="color:var(--dim);font-size:13px;">No current speaker — call next from queue →</div>`}
+      </div>
+
+      ${c.type==='gmod'?`<div style="background:var(--pur-d);border:1px solid var(--pur);border-radius:var(--rs);padding:10px 14px;text-align:center;font-size:13px;margin-bottom:12px;">
+        <div style="color:var(--dim);margin-bottom:4px;">Current speaker nominates next →</div>
+        <select id="gmod-next" style="width:200px;" onchange="addToCaucusQueue(this.value);this.value=''"><option value="">— Nominate next speaker —</option>${pres.map(d=>`<option value="${e(d.name)}">${d.name}</option>`).join('')}</select>
+      </div>`:''}
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${c.paused?`<button class="btn btn-grn" onclick="resumeCaucus()">▶ Start / Resume</button>`:`<button class="btn btn-yel" onclick="pauseCaucus()">⏸ Pause</button>`}
+        <button class="btn btn-pri" onclick="callNextCaucusSpeaker()"${inQueue.length===0?' disabled':''}>⏭ Call Next${inQueue.length>0?` (${inQueue.length})`:''}
+        </button>
+        <button class="btn btn-red" onclick="endCaucus()">✖ End</button>
+      </div>
+    </div>
+
+    <!-- Right column: speaker queue + delegate picker -->
+    <div class="card-sm" style="display:flex;flex-direction:column;gap:0;">
+      <div class="sec-hd" style="margin-bottom:8px;">
+        <div class="sec-t" style="font-size:13px;">📋 Speaker Queue <span class="cpill">${inQueue.length}</span></div>
+        ${inQueue.length>0?`<button class="btn btn-sm btn-ghost" onclick="clearCaucusQueue()">Clear</button>`:''}
+      </div>
+      <div class="cau-queue-wrap" style="margin-bottom:10px;">
+        ${inQueue.length===0?
+          `<div style="text-align:center;color:var(--dim);font-size:12px;padding:12px 0;">Queue empty — add delegates below</div>` :
+          inQueue.map((name,i)=>`<div class="qi${i===0?' next-up':''}">
+            <div class="pos">${i+1}</div>
+            <div class="qname">${name}</div>
+            <button class="qrm" onclick="removeFromCaucusQueue(${i})">✕</button>
+          </div>`).join('')
+        }
+      </div>
+      <hr/>
+      <div style="font-size:11px;color:var(--dim);margin-bottom:6px;">➕ Add to queue:</div>
+      <div class="dp-wrap" style="max-height:160px;overflow-y:auto;">
+        ${notInQueue.length?notInQueue.map(d=>`<div class="dp-chip" onclick="addToCaucusQueue('${e(d.name)}')">${d.name}</div>`).join(''):`<span style="font-size:11px;color:var(--dim);">All delegates queued ✓</span>`}
+      </div>
+    </div>
+  </div>`;
+}
+function renderRoundRobin(el){
+  const rr=S.roundRobin;
+  const total=rr.queue.length+rr.done.length+(rr.current?1:0);
+  el.innerHTML=`<div class="cau-center">
+    <div class="cau-badge rr">🔄 Round Robin — ${rr.done.length}/${total} done</div>
+    <div style="text-align:center;">
+      <div style="font-size:12px;color:var(--dim);margin-bottom:5px;">${rr.current?`Now Speaking`:'Press Start for next speaker'}</div>
+      <div style="font-size:22px;font-weight:700;margin-bottom:8px;">${rr.current||'—'}</div>
+      <div class="cau-time${rr.timeLeft<=15?' over':rr.timeLeft<=rr.spkSec*.4?' warn':' ok'}" id="rr-timer">${fmt(rr.timeLeft||rr.spkSec)}</div>
+    </div>
+    <div class="rr-progress">
+      <div style="font-size:11px;color:var(--dim);margin-bottom:6px;">Queue (${rr.queue.length} remaining):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        ${rr.done.map(n=>`<span style="padding:2px 8px;border-radius:20px;background:var(--grn-d);color:var(--grn);font-size:11px;">✓ ${n}</span>`).join('')}
+        ${rr.current?`<span style="padding:2px 8px;border-radius:20px;background:var(--acc-d);border:1px solid var(--acc);color:var(--acc);font-size:11px;font-weight:700;">▶ ${rr.current}</span>`:''}
+        ${rr.queue.map((n,i)=>`<span style="padding:2px 8px;border-radius:20px;background:var(--sur2);color:var(--dim);font-size:11px;">${i+1}. ${n}</span>`).join('')}
+      </div>
+    </div>
+    <div class="cau-btns">
+      ${rr.paused?`<button class="btn btn-grn btn-lg" onclick="rrNext()">▶ ${rr.current?'Resume':'Next Speaker'}</button>`:`<button class="btn btn-yel btn-lg" onclick="rrPause()">⏸ Pause</button>`}
+      <button class="btn btn-lg" onclick="rrSkip()">⏭ Skip Speaker</button>
+      <button class="btn btn-red btn-lg" onclick="rrEnd()">✖ End Round Robin</button>
+    </div>
+  </div>`;
+}
+function resumeCaucus(){
+  if(!S.caucus)return;S.caucus.paused=false;
+  S.caucus.interval=setInterval(()=>{
+    S.caucus.totalLeft--;
+    if(S.caucus.type!=='unmod'&&S.caucus.spkLeft>0)S.caucus.spkLeft--;
+    const ct=document.getElementById('cau-total'),cs=document.getElementById('cau-spk');
+    if(ct)ct.textContent=fmt(S.caucus.totalLeft);
+    if(cs)cs.textContent=fmt(S.caucus.spkLeft);
+    if(S.caucus.totalLeft<=0){endCaucus();toast('⏰ Caucus time expired','ok');}
+    else if(S.caucus.type!=='unmod'&&S.caucus.spkLeft<=0){
+      clearInterval(S.caucus.interval);S.caucus.interval=null;S.caucus.paused=true;
+      S.caucus.spkLeft=0;
+      toast(`⏰ Speaker time up — call next speaker`,'ok');
+      renderCaucus();
+    }
+  },1000);renderCaucus();
+}
+function pauseCaucus(){if(!S.caucus)return;clearInterval(S.caucus.interval);S.caucus.interval=null;S.caucus.paused=true;renderCaucus();}
+function callNextCaucusSpeaker(){
+  if(!S.caucus)return;
+  if(!S.caucus.caucusSpeakers||!S.caucus.caucusSpeakers.length){toast('No speakers in queue — add delegates first','err');return;}
+  S.caucus.caucusCurrentSpk=S.caucus.caucusSpeakers.shift();
+  S.caucus.spkLeft=S.caucus.spkSec;
+  // pause and reset speaker timer; chair must resume
+  clearInterval(S.caucus.interval);S.caucus.interval=null;S.caucus.paused=true;
+  const cs=document.getElementById('cau-spk');if(cs)cs.textContent=fmt(S.caucus.spkLeft);
+  toast(`🎙️ Now speaking: ${S.caucus.caucusCurrentSpk}`,'ok');
+  renderCaucus();
+}
+function addToCaucusQueue(name){
+  if(!name||!S.caucus)return;
+  if(!S.caucus.caucusSpeakers)S.caucus.caucusSpeakers=[];
+  if(S.caucus.caucusSpeakers.includes(name)){toast(`${name} already in queue`,'err');return;}
+  if(name===S.caucus.caucusCurrentSpk){toast(`${name} is currently speaking`,'err');return;}
+  S.caucus.caucusSpeakers.push(name);
+  renderCaucus();toast(`${name} added to speaker queue`,'ok');
+}
+function removeFromCaucusQueue(i){
+  if(!S.caucus)return;
+  S.caucus.caucusSpeakers.splice(i,1);
+  renderCaucus();
+}
+function clearCaucusQueue(){
+  if(!S.caucus)return;
+  if(!confirm('Clear speaker queue?'))return;
+  S.caucus.caucusSpeakers=[];
+  renderCaucus();
+}
+function endCaucus(){if(!S.caucus)return;clearInterval(S.caucus.interval);S.caucus=null;renderCaucus();updateSessStatus();toast('Caucus ended','ok');}
+// Round Robin controls
+function rrNext(){
+  const rr=S.roundRobin;if(!rr)return;
+  if(rr.current)rr.done.push(rr.current);
+  if(!rr.queue.length){rrEnd();toast('🔄 Round Robin complete — all delegates spoke','ok');return;}
+  rr.current=rr.queue.shift();rr.timeLeft=rr.spkSec;rr.paused=false;
+  clearInterval(rr.interval);
+  rr.interval=setInterval(()=>{
+    rr.timeLeft--;
+    const el=document.getElementById('rr-timer');
+    if(el){el.textContent=fmt(rr.timeLeft);el.className='cau-time'+(rr.timeLeft<=15?' over':rr.timeLeft<=rr.spkSec*.4?' warn':' ok');}
+    if(rr.timeLeft<=0){clearInterval(rr.interval);rr.paused=true;toast(`⏰ Time up — ${rr.current}`,'ok');renderCaucus();}
+  },1000);
+  renderCaucus();toast(`▶ ${rr.current}','ok`);
+}
+function rrPause(){const rr=S.roundRobin;if(!rr)return;clearInterval(rr.interval);rr.paused=true;renderCaucus();}
+function rrSkip(){const rr=S.roundRobin;if(!rr||!rr.current)return;clearInterval(rr.interval);rr.done.push(rr.current);rr.current=null;rr.paused=true;renderCaucus();}
+function rrEnd(){if(!S.roundRobin)return;clearInterval(S.roundRobin.interval);S.roundRobin=null;renderCaucus();updateSessStatus();toast('Round Robin ended','ok');}
+
+// ── RESOLUTION VOTING ─────────────────────────────
+function renderResBy(){
+  const sel=document.getElementById('res-by');if(!sel)return;
+  sel.innerHTML='<option value="">— Select delegate —</option>'+presentDels().map(d=>`<option value="${e(d.name)}">${d.name}</option>`).join('');
+}
+function addResolution(){
+  const type=document.getElementById('res-type').value;
+  const rid=document.getElementById('res-id').value.trim()||String(S.resolutions.length+1);
+  const title=document.getElementById('res-title').value.trim()||'Untitled';
+  const by=document.getElementById('res-by').value;
+  if(!by){toast('Select submitting delegate','err');return;}
+  const res={id:'r'+Date.now(),type,rid,title,by,votes:{for:0,against:0,abstain:0},voters:{},status:'voting'};
+  S.resolutions.unshift(res);S.activeRes=res;
+  document.getElementById('res-id').value='';document.getElementById('res-title').value='';
+  renderResList();renderActiveVote();toast(`📄 ${type} ${rid}: ${title}`,'ok');
+}
+function openVote(id){
+  S.activeRes=S.resolutions.find(r=>r.id===id)||null;
+  renderActiveVote();renderResList();
+}
+function resVote(v){
+  if(!S.activeRes||S.activeRes.status!=='voting')return;
+  presentDels().forEach(d=>{if(!S.activeRes.voters[d.name]){S.activeRes.voters[d.name]=v;S.activeRes.votes[v]++;}});
+  renderActiveVote();
+}
+function resVoteOne(name,v){
+  if(!S.activeRes||S.activeRes.status!=='voting')return;
+  if(S.activeRes.voters[name])S.activeRes.votes[S.activeRes.voters[name]]--;
+  S.activeRes.voters[name]=v;S.activeRes.votes[v]++;renderActiveVote();
+}
+function resolveRes(pass){
+  if(!S.activeRes)return;
+  // UNSC P5 veto check
+  if(S.mode==='sc'&&pass&&S.activeRes.type==='DR'){
+    const p5against=SC_P5.filter(n=>S.activeRes.voters[n]==='against');
+    if(p5against.length>0){
+      toast(`⚖️ VETOED by ${p5against.join(', ')}! DR fails.`,'err');
+      pass=false;
+    }
+  }
+  S.activeRes.status=pass?'passed':'failed';
+  renderActiveVote();renderResList();
+  toast(pass?`✅ ${S.activeRes.type} ${S.activeRes.rid} ADOPTED`:`❌ ${S.activeRes.type} ${S.activeRes.rid} FAILED`,pass?'ok':'err');
+}
+function renderActiveVote(){
+  const el=document.getElementById('active-vote-area');
+  if(!S.activeRes){el.innerHTML='<div class="es"><div class="ei">🗳️</div><strong>No active vote</strong>Select or add a resolution →</div>';return;}
+  const r=S.activeRes,pres=presentDels(),total=pres.length,maj=Math.floor(total/2)+1;
+  const closed=r.status!=='voting';
+  const statusColor=r.status==='passed'?'var(--grn)':r.status==='failed'?'var(--red)':'var(--acc)';
+  el.innerHTML=`<div class="card-sm" style="border-color:${statusColor};">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div>
+        <div style="font-size:15px;font-weight:700;">${r.type} ${r.rid}: ${r.title}</div>
+        <div style="font-size:12px;color:var(--dim);margin-top:2px;">Submitted by <b style="color:var(--txt)">${r.by}</b></div>
+      </div>
+      <span style="padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:${statusColor==='var(--acc)'?'var(--acc-d)':r.status==='passed'?'var(--grn-d)':'var(--red-d)'};color:${statusColor};border:1px solid ${statusColor};">${r.status==='voting'?'OPEN':r.status.toUpperCase()}</span>
+    </div>
+    ${S.mode==='sc'&&r.type==='DR'?`<div class="veto-row">⚖️ P5 veto applies — any P5 "Against" defeats this DR.</div>`:''}
+    <div style="font-size:12px;color:var(--dim);margin-bottom:8px;">Simple majority: <b>${maj}</b> | Voted: <b>${Object.keys(r.voters).length}/${total}</b></div>
+    <div class="vote-tally">
+      <div class="vt-box vt-for"><div class="vt-num">${r.votes.for}</div><div class="vt-lbl">For</div></div>
+      <div class="vt-box vt-ag"><div class="vt-num">${r.votes.against}</div><div class="vt-lbl">Against</div></div>
+      <div class="vt-box vt-abs"><div class="vt-num">${r.votes.abstain}</div><div class="vt-lbl">Abstain</div></div>
+    </div>
+    ${!closed?`<div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;">
+      <button class="btn btn-sm btn-grn" onclick="resVote('for')">✅ All For</button>
+      <button class="btn btn-sm btn-red" onclick="resVote('against')">❌ All Against</button>
+      <button class="btn btn-sm btn-yel" onclick="resVote('abstain')">⬜ All Abstain</button>
+    </div>`:''}
+    <div style="max-height:160px;overflow-y:auto;margin-bottom:10px;">
+      ${pres.map(d=>{const v=r.voters[d.name];return `<div class="voter-row">
+        ${d.p5?'<span class="p5-badge">P5</span>':''}
+        <span style="flex:1;font-size:12px;">${d.name}</span>
+        ${!closed?`<button class="v-btn${v==='for'?' vf':''}" onclick="resVoteOne('${e(d.name)}','for')">For</button>
+        <button class="v-btn${v==='against'?' va':''}" onclick="resVoteOne('${e(d.name)}','against')">Against</button>
+        <button class="v-btn${v==='abstain'?' vab':''}" onclick="resVoteOne('${e(d.name)}','abstain')">Abstain</button>`
+        :`<span style="font-size:12px;font-weight:600;color:${v==='for'?'var(--grn)':v==='against'?'var(--red)':v==='abstain'?'var(--yel)':'var(--dim)'};">${v||'—'}</span>`}
+      </div>`;}).join('')}
+    </div>
+    ${!closed?`<div style="display:flex;gap:8px;">
+      <button class="btn btn-grn" onclick="resolveRes(true)">✅ Adopt</button>
+      <button class="btn btn-red" onclick="resolveRes(false)">❌ Reject</button>
+    </div>`:''}
+  </div>`;
+}
+function renderResList(){
+  const el=document.getElementById('res-log');
+  if(!S.resolutions.length){el.innerHTML='<div style="font-size:12px;color:var(--dim);padding:6px 0;">No resolutions added yet.</div>';return;}
+  el.innerHTML=S.resolutions.map(r=>`<div class="res-card${r.status==='voting'?' active-vote':' '+r.status}" onclick="openVote('${r.id}')">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:13px;">${r.type} ${r.rid}</b>
+      <span style="font-size:11px;font-weight:600;color:${r.status==='passed'?'var(--grn)':r.status==='failed'?'var(--red)':'var(--acc)'};">${r.status.toUpperCase()}</span>
+    </div>
+    <div style="font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title}</div>
+    <div style="font-size:11px;color:var(--dim);margin-top:3px;">For: ${r.votes.for} · Against: ${r.votes.against} · Abstain: ${r.votes.abstain}</div>
+  </div>`).join('');
+}
+
+// ── MARKING ───────────────────────────────────────
+function getScore(n,c){return S.scores[n]?.[c]??'';}
+function getNotes(n){return S.scores[n]?.notes??'';}
+function getTotal(n){return S.criteria.reduce((s,c)=>{const v=parseFloat(S.scores[n]?.[c.id]);return s+(isNaN(v)?0:v);},0);}
+function getMaxTotal(){return S.criteria.reduce((s,c)=>s+c.max,0);}
+function setScore(name,cid,val){
+  if(!S.scores[name])S.scores[name]={};
+  const max=S.criteria.find(c=>c.id===cid)?.max??100;
+  let v=parseFloat(val);if(!isNaN(v)){v=Math.max(0,Math.min(max,v));}
+  S.scores[name][cid]=isNaN(v)?'':v;updateTotalCell(name);renderLB();
+}
+function stepScore(name,cid,d){
+  const max=S.criteria.find(c=>c.id===cid)?.max??100;
+  let cur=parseFloat(S.scores[name]?.[cid])||0;cur=Math.max(0,Math.min(max,cur+d));
+  if(!S.scores[name])S.scores[name]={};S.scores[name][cid]=cur;
+  const inp=document.querySelector(`input[data-d="${CSS.escape(name)}"][data-c="${cid}"]`);
+  if(inp)inp.value=cur;updateTotalCell(name);renderLB();
+}
+function updateTotalCell(name){
+  const cell=document.querySelector(`[data-tot="${CSS.escape(name)}"]`);if(!cell)return;
+  const total=getTotal(name),max=getMaxTotal(),pct=max>0?Math.round(total/max*100):0;
+  cell.textContent=total;cell.style.color=pct>=80?'var(--grn)':pct>=50?'var(--acc)':'var(--txt)';
+}
+function setNotes(name,val){if(!S.scores[name])S.scores[name]={};S.scores[name].notes=val;}
+function resetScores(){if(!confirm('Reset ALL scores?'))return;S.scores={};renderScores();renderLB();toast('Scores reset','ok');}
+function sortBy(m){S.sortMode=m;renderScores();}
+function addCrit(){
+  const name=document.getElementById('cr-name').value.trim(),max=parseInt(document.getElementById('cr-max').value)||10;
+  if(!name){toast('Enter a criterion name','err');return;}
+  const cols=['#4493f8','#3fb950','#a371f7','#f5c842','#ff7b72','#22d3a5','#f0883e'];
+  S.criteria.push({id:'c'+(++S.critCounter),name,max,color:cols[S.critCounter%cols.length]});
+  document.getElementById('cr-name').value='';document.getElementById('cr-max').value=10;
+  renderCritList();renderScores();toast(`"${name}" added`,'ok');
+}
+function removeCrit(id){if(!confirm('Remove criterion?'))return;S.criteria=S.criteria.filter(c=>c.id!==id);renderCritList();renderScores();renderLB();}
+function renderCritList(){
+  const el=document.getElementById('crit-list');
+  el.innerHTML=S.criteria.map(c=>`<div class="cr-item">
+    <div class="cr-dot" style="background:${c.color};"></div>
+    <div class="cr-name">${c.name}</div>
+    <div class="cr-max">/${c.max}</div>
+    <button class="cr-rm" onclick="removeCrit('${c.id}')">✕</button>
+  </div>`).join('')||'<div style="color:var(--dim);font-size:12px;padding:4px 0;">No criteria.</div>';
+}
+function renderScores(){
+  const wrap=document.getElementById('scores-wrap');
+  if(!S.committee.length||!S.criteria.length){
+    wrap.innerHTML=`<div class="card-sm"><div class="es"><div class="ei">🗳️</div><strong>${!S.committee.length?'No delegates':'No criteria'}</strong>${!S.committee.length?'<button class="btn btn-pri" style="margin-top:10px;" onclick="goPage(\'setup\')">← Setup</button>':'Add criteria on the left.'}</div></div>`;return;
+  }
+  const q=(document.getElementById('msrch')?.value||'').toLowerCase();
+  let rows=[...S.committee].filter(d=>d.name.toLowerCase().includes(q));
+  if(S.sortMode==='score')rows.sort((a,b)=>getTotal(b.name)-getTotal(a.name));
+  else rows.sort((a,b)=>a.name.localeCompare(b.name));
+  const ranked=[...S.committee].sort((a,b)=>getTotal(b.name)-getTotal(a.name));
+  const rankOf={};ranked.forEach((d,i)=>{rankOf[d.name]=i+1;});
+  const maxT=getMaxTotal();
+  wrap.innerHTML=`<div class="sw"><table class="sc"><thead><tr>
+    <th style="width:36px;">Rank</th><th>Delegate</th>
+    ${S.criteria.map(c=>`<th class="tc"><span style="color:${c.color}">${c.name}</span><br><span style="font-weight:400;color:var(--dim);font-size:10px;">/${c.max}</span></th>`).join('')}
+    <th class="tc">Total<br><span style="font-weight:400;color:var(--dim);font-size:10px;">/${maxT}</span></th>
+    ${S.aiEnabled?'<th class="tc">AI</th>':''}
+    <th>Notes</th>
+  </tr></thead><tbody>
+  ${rows.map(d=>{
+    const rank=rankOf[d.name],total=getTotal(d.name),pct=maxT>0?Math.round(total/maxT*100):0;
+    return `<tr>
+      <td><div class="ri ${rank<=3?'ri-'+rank:'ri-o'}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div></td>
+      <td><span style="font-weight:600">${d.name}</span> <span class="tag ${d.type==='custom'?'t-custom':d.p5?'t-p5':d.scMember?'t-sc':d.iloMember?'t-ilo':'t-state'}" style="font-size:10px;">${d.type==='custom'?'custom':d.p5?'P5':d.scMember?'SC':d.iloMember?'ILO':'state'}</span></td>
+      ${S.criteria.map(c=>`<td><div class="sstepper">
+        <button onclick="stepScore('${e(d.name)}','${c.id}',-1)">−</button>
+        <input type="number" min="0" max="${c.max}" value="${getScore(d.name,c.id)}" placeholder="—" data-d="${d.name}" data-c="${c.id}" oninput="setScore('${e(d.name)}','${c.id}',this.value)"/>
+        <button onclick="stepScore('${e(d.name)}','${c.id}',1)">+</button>
+      </div></td>`).join('')}
+      <td class="tdisplay" data-tot="${d.name}" style="color:${pct>=80?'var(--grn)':pct>=50?'var(--acc)':'var(--txt)'}">${total}</td>
+      ${S.aiEnabled?`<td style="text-align:center;"><button class="btn btn-sm" style="background:var(--pur-d);border-color:var(--pur);color:var(--pur);" onclick="openAIModal('${e(d.name)}')">🤖</button></td>`:''}
+      <td><textarea rows="1" placeholder="Notes…" style="min-width:80px;height:30px;font-size:12px;" oninput="setNotes('${e(d.name)}',this.value)">${getNotes(d.name)}</textarea></td>
+    </tr>`;
+  }).join('')}
+  </tbody></table></div>`;
+  const tots=S.committee.map(d=>getTotal(d.name)).filter(t=>t>0);
+  const mkd=tots.length;
+  document.getElementById('s-avg').textContent=mkd?(tots.reduce((a,b)=>a+b,0)/mkd).toFixed(1):'—';
+  document.getElementById('s-top').textContent=mkd?Math.max(...tots):'—';
+  document.getElementById('s-low').textContent=mkd?Math.min(...tots):'—';
+  document.getElementById('s-mkd').textContent=mkd;
+}
+function renderLB(){
+  const el=document.getElementById('lbwrap');
+  if(!S.committee.length){el.innerHTML='<div class="es" style="padding:10px 0;"><div class="ei" style="font-size:22px;">🏅</div><strong>No delegates</strong></div>';return;}
+  const sorted=[...S.committee].map(d=>({name:d.name,total:getTotal(d.name)})).sort((a,b)=>b.total-a.total);
+  const top=sorted[0]?.total||1;
+  const medals=['🥇','🥈','🥉'],fills=['var(--gold)','var(--sil)','var(--bro)','var(--acc)'];
+  el.innerHTML=sorted.slice(0,12).map((d,i)=>`<div class="lb-item">
+    <div class="lb-rnk">${i<3?medals[i]:i+1}</div>
+    <div class="lb-inf">
+      <div class="lb-nm" title="${d.name}">${d.name}</div>
+      <div class="lb-bar"><div class="lb-fill" style="width:${top>0?Math.round(d.total/top*100):0}%;background:${fills[Math.min(i,3)]};"></div></div>
+    </div>
+    <div class="lb-sc">${d.total}</div>
+  </div>`).join('');
+}
+function exportCSV(){
+  if(!S.committee.length){toast('No delegates','err');return;}
+  const maxT=getMaxTotal();
+  const hdrs=['Rank','Delegate','Type',...S.criteria.map(c=>`${c.name} (/${c.max})`),'Total','%','Notes'];
+  const sorted=[...S.committee].sort((a,b)=>getTotal(b.name)-getTotal(a.name));
+  const rows=sorted.map((d,i)=>[i+1,`"${d.name}"`,d.type,...S.criteria.map(c=>S.scores[d.name]?.[c.id]??0),getTotal(d.name),maxT>0?Math.round(getTotal(d.name)/maxT*100)+'%':0,`"${(S.scores[d.name]?.notes||'').replace(/"/g,'""')}"`]);
+  const csv=[hdrs.join(','),...rows.map(r=>r.join(','))].join('\n');
+  Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'mun-scores.csv'}).click();
+  toast('CSV downloaded!','ok');
+}
+
+// ── AI SCORING ────────────────────────────────────
+function toggleAI(){
+  S.aiEnabled=document.getElementById('ai-tog').checked;
+  document.getElementById('ai-config').style.display=S.aiEnabled?'block':'none';
+  if(S.aiEnabled){const k=localStorage.getItem('mun_ai_key');if(k){S.aiKey=k;document.getElementById('ai-key').value=k;}}
+  renderScores();toast(S.aiEnabled?'🤖 AI scoring enabled':'AI scoring off');
+}
+function saveKey(){const k=document.getElementById('ai-key').value.trim();if(!k){toast('Enter an API key','err');return;}S.aiKey=k;localStorage.setItem('mun_ai_key',k);toast('API key saved ✓','ok');}
+function openAIModal(name){S.aiDelegate=name;S.aiScores=null;document.getElementById('ai-title').textContent=`🤖 AI Score — ${name}`;document.getElementById('ai-speech').value='';document.getElementById('ai-result-area').innerHTML='';document.getElementById('ai-apply-all').style.display='none';openModal('m-ai');}
+async function runAI(){
+  if(!S.aiKey){toast('Save your API key first','err');return;}
+  const speech=document.getElementById('ai-speech').value.trim();if(!speech){toast('Enter speech text','err');return;}
+  const ra=document.getElementById('ai-result-area');
+  ra.innerHTML='<div style="text-align:center;padding:20px;color:var(--dim);"><div class="spin">⚙️</div><p style="margin-top:10px;">Analysing…</p></div>';
+  document.getElementById('ai-submit').disabled=true;
+  const commCtx=S.mode==='sc'?'UN Security Council. Note P5 permanent members with veto power: '+SC_P5.join(', '):'ILO (International Labour Organization) Governing Body';
+  const commHint=S.mode==='sc'?'Reward UN Charter knowledge, security focus, diplomatic language, and coalition-building.':'Reward ILO/labour policy knowledge, tripartite understanding, and clear argumentation.';
+  const prompt=`You are an expert MUN chair scoring a delegate's speech for a ${commCtx} committee.\nDelegate: ${S.aiDelegate}\nSpeech: "${speech}"\nScore on each criterion. ${commHint}\nCriteria:\n${S.criteria.map(c=>`- ${c.id}: ${c.name} (max ${c.max})`).join('\n')}\nRespond ONLY with valid JSON:\n{"scores":${JSON.stringify(Object.fromEntries(S.criteria.map(c=>[c.id,0])))},"feedback":"2-3 sentence assessment","strengths":["s"],"suggestions":["s"]}`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':S.aiKey,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();if(data.error)throw new Error(data.error.message);
+    const parsed=JSON.parse(data.content[0].text.replace(/```json|```/g,'').trim());
+    S.aiScores=parsed;
+    ra.innerHTML=`<div class="ai-result">
+      <div style="font-size:12px;font-weight:600;color:var(--pur);margin-bottom:8px;">🤖 Suggested Scores</div>
+      ${S.criteria.map(c=>{const sc=parsed.scores?.[c.id]??0;return `<div class="asr">
+        <span class="asr-nm">${c.name}</span>
+        <span class="asr-sc">${sc}/${c.max}</span>
+        <div style="flex:1;margin:0 10px;height:4px;background:var(--bor);border-radius:2px;overflow:hidden;"><div style="width:${Math.round(sc/c.max*100)}%;height:100%;background:${c.color};border-radius:2px;"></div></div>
+        <button class="asr-ap" onclick="applySingleAI('${c.id}',${sc})">Apply</button>
+      </div>`;}).join('')}
+      <div class="ai-fb"><b style="color:var(--txt);">Feedback:</b> ${parsed.feedback||''}<br>${parsed.strengths?.length?`<b style="color:var(--grn);">✅</b> ${parsed.strengths.join(', ')}<br>`:''}${parsed.suggestions?.length?`<b style="color:var(--yel);">💡</b> ${parsed.suggestions.join(', ')}`:''}
+      </div></div>`;
+    document.getElementById('ai-apply-all').style.display='inline-flex';
+  }catch(err){ra.innerHTML=`<div style="color:var(--red);padding:12px;background:var(--red-d);border-radius:var(--rs);margin-top:10px;">❌ ${err.message}</div>`;}
+  document.getElementById('ai-submit').disabled=false;
+}
+function applySingleAI(cid,score){if(!S.aiDelegate)return;if(!S.scores[S.aiDelegate])S.scores[S.aiDelegate]={};S.scores[S.aiDelegate][cid]=Math.min(S.criteria.find(c=>c.id===cid)?.max??100,score);renderScores();renderLB();toast('Score applied','ok');}
+function applyAllAI(){if(!S.aiDelegate||!S.aiScores)return;if(!S.scores[S.aiDelegate])S.scores[S.aiDelegate]={};S.criteria.forEach(c=>{const v=S.aiScores.scores?.[c.id];if(v!==undefined)S.scores[S.aiDelegate][c.id]=Math.min(c.max,v);});renderScores();renderLB();closeModal('m-ai');toast(`✅ AI scores applied for ${S.aiDelegate}`,'ok');}
+
+// ── FILE I/O ──────────────────────────────────────
+function loadFile(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{const d=JSON.parse(e.target.result);if(Array.isArray(d.members)){S.committee=d.members.map(n=>mkDel(n));syncUI();toast('Loaded','ok');return;}}catch{}
+    e.target.result.split('\n').map(l=>l.trim()).filter(Boolean).forEach(name=>{if(!S.committee.some(d=>d.name.toLowerCase()===name.toLowerCase()))S.committee.push(mkDel(name));});
+    syncUI();toast('Loaded','ok');
+  };reader.readAsText(file);ev.target.value='';
+}
+
+// ── TEMPLATES ─────────────────────────────────────
+function renderTemplateCards(){
+  document.getElementById('tcg').innerHTML=Object.entries(TMPLS).map(([k,t])=>`<div class="tc" id="tc-${k}" onclick="selTmpl('${k}')">
+    <div class="tc-ico">${t.icon}</div><div class="tc-nm">${t.name}</div>
+    <div class="tc-ds">${t.desc}</div><div class="tc-ct">${t.members.length} members</div>
+  </div>`).join('');
+}
+function selTmpl(k){S.selTemplate=k;document.querySelectorAll('.tc').forEach(c=>c.classList.remove('sel-tc'));document.getElementById('tc-'+k).classList.add('sel-tc');document.getElementById('ta-btn').disabled=false;}
+function applyTemplate(){
+  if(!S.selTemplate)return;const t=TMPLS[S.selTemplate];
+  const c=S.committee.filter(d=>d.type==='custom');
+  S.committee=[...t.members.map(n=>mkDel(n)),...c];
+  if(S.selTemplate==='unsc'){S.mode='sc';S.criteria=SC_CRIT.map(c=>({...c}));S.critCounter=20;renderCritList();}
+  else S.mode='ilo';
+  updateNavBadge();closeModal('m-tmpl');syncUI();toast(`${t.name} loaded`,'ok');
+}
+
+// ── BOOT ──────────────────────────────────────────
+function init(){
+  renderGrid();renderCritList();renderScores();renderLB();renderTemplateCards();
+  selectMotType('mod');
+  loadILO();updateNavBadge();
+  const k=localStorage.getItem('mun_ai_key');if(k){S.aiKey=k;document.getElementById('ai-key').value=k;}
+}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
